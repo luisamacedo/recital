@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Recital de Natal</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c4142f;--red2:#8e0d23;--wine:#5a0a19;--green:#155c34;--gold:#e3b04b;--cream:#fbf7ee;--ink:#1c1416;--soft:#f6f1ea;--line:#e8dfd3}
+*{box-sizing:border-box;min-width:0}
+html{background:#5a0a19}
+body{margin:0;font:500 15px/1.5 Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2{font-family:Montserrat,sans-serif;margin:0}
+button,select,input{font:inherit}
+.top{position:relative;color:var(--cream);padding:20px 18px 18px;overflow:hidden;background:radial-gradient(120% 90% at 75% 0%,#a3122b 0%,#6e0c1e 45%,var(--wine) 100%)}
+.hd{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;justify-content:space-between}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.eyebrow::before{content:"";width:24px;height:4px;background:var(--gold)}
+.top h1{font-weight:900;font-size:clamp(22px,6vw,36px);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button,.acts a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:0;background:var(--cream);color:var(--wine);font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}
+.acts .ghost{background:#ffffff22;color:var(--cream)}
+.acts svg{width:16px;height:16px;fill:currentColor}
+main{max-width:1100px;margin:0 auto;padding:16px 18px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border-radius:12px;padding:14px;background:var(--soft)}
+.kpi b{display:block;font:900 34px/1 Montserrat,sans-serif;letter-spacing:-.02em}
+.kpi span{font-weight:700;color:#5b524b;font-size:13px}
+.kpi.big{background:var(--red);color:#fff}.kpi.big span{color:#ffe3e8}
+.kpi.w b{color:var(--wine)}
+.bar{height:10px;border-radius:10px;background:#ffffff44;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:#fff}
+h2{font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin:26px 0 10px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px}
+.rowbar{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.rowbar div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.rowbar i{display:block;height:100%;background:var(--red)}
+.rowbar.n i{background:var(--wine)}
+.rowbar b{text-align:right}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:800;white-space:nowrap;font-size:13px}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;background:var(--cream)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tools input,.tools select{padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;font-size:15px;background:#fff}
+.tools input{flex:1 1 220px}
+.note{font-size:13px;color:#6b625a;margin:0 0 10px}
+.load{color:#6b625a;padding:30px 0;text-align:center}
+.msg{font-size:13px;color:var(--cream);opacity:.85;margin:6px 0 0}
+footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
+@media(max-width:600px){.rowbar{grid-template-columns:110px 1fr 30px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="hd">
+    <div>
+      <p class="eyebrow">Painel da organização</p>
+      <h1>Recital de Natal</h1>
+    </div>
+    <div>
+      <div class="acts">
+        <button id="xlsx"><svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4L11 13.6V3zM5 19h14v2H5z"/></svg>Baixar planilha (.xlsx)</button>
+        <button id="reload" class="ghost">Atualizar</button>
+        <a id="planilha" class="ghost" href="#" target="_blank" rel="noopener">Abrir no Sheets</a>
+      </div>
+      <p class="msg" id="xmsg" hidden></p>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="app"><p class="load">Carregando…</p></div>
+</main>
+<footer>Desenvolvido por @luisamacedo5</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const KEY = (location.hash.slice(1) || new URLSearchParams(location.search).get('k') || '').trim();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_URL = "https://script.google.com/macros/s/AKfycbzNi02GArLSEn_O05ZGbrgLMjoycfSvE_Nh2vdO0jh2CagelcNFdUXvh1flX6ioGXacqA/exec";
+const callApi = (fn, args) => {
+  if (fn === 'submitRSVP')
+    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'submit', data: args[0] }) });
+  const q = fn === 'getPublicData' ? 'api=public' : fn === 'getEntry' ? 'api=entry&id=' + encodeURIComponent(args[0]) : 'api=admin&key=' + encodeURIComponent(args[0]);
+  return fetch(API_URL + '?' + q);
+};
+const api = (fn, ...a) => {
+  if (window.google && google.script && google.script.run)
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+  if (window.MOCK) return window.MOCK[fn](...a);
+  return callApi(fn, a).then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'erro'); return j.data; });
+};
+let D;
+
+function load(){
+  api('getAdminData', KEY).then(d => { D = d; render(); })
+    .catch(e => $('#app').innerHTML = `<p class="load">${esc(e.message || 'Acesso negado')}</p>`);
+}
+
+function bars(obj, cls){
+  const list = Object.entries(obj);
+  const max = Math.max(1, ...list.map(([,v]) => v.coralistas));
+  return list.map(([k,v]) => `<div class="rowbar ${cls}"><span>${esc(k)}</span><div><i style="width:${v.coralistas/max*100}%"></i></div><b>${v.coralistas}</b></div>`).join('');
+}
+
+function render(){
+  const t = D.totais;
+  $('#planilha').href = D.planilha;
+  const pct = t.capacidade ? Math.min(100, Math.round(t.convidados21 / t.capacidade * 100)) : 0;
+  const corais = Object.entries(D.porCoral), naipes = Object.entries(D.porNaipe || {});
+  $('#app').innerHTML = `
+  <div class="kpis">
+    <div class="kpi big"><b>${t.restantes === null ? '—' : t.restantes}</b><span>ingressos sobrando no dia 21</span>
+      ${t.capacidade ? `<div class="bar"><i style="width:${pct}%"></i></div><span>${t.convidados21} de ${t.capacidade} usados</span>` : `<br><span>Defina o total na aba Config da planilha</span>`}</div>
+    <div class="kpi w"><b>${t.convidados21}</b><span>convidados no dia 21</span></div>
+    <div class="kpi"><b>${t.coralistas21}</b><span>coralistas no dia 21</span></div>
+    <div class="kpi"><b>${t.coralistas17}</b><span>coralistas no dia 17</span></div>
+    <div class="kpi"><b>${t.respostas}</b><span>respostas recebidas</span></div>
+  </div>
+
+  <div class="two">
+    <div><h2>Por coral</h2>${bars(D.porCoral, '')}</div>
+    <div><h2>Por naipe</h2>${bars(D.porNaipe || {}, 'n')}</div>
+  </div>
+
+  <h2>Resumo por coral</h2>
+  <div class="scroll"><table>
+    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>
+    ${corais.map(([c,v]) => `<tr><td>${esc(c)}</td><td class="n">${v.coralistas}</td><td class="n">${v.d17}</td><td class="n">${v.d21}</td><td class="n">${v.convidados}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td class="n">${t.respostas}</td><td class="n">${t.coralistas17}</td><td class="n">${t.coralistas21}</td><td class="n">${t.convidados21}</td></tr>
+  </table></div>
+
+  <h2>Resumo por naipe</h2>
+  <div class="scroll"><table>
+    <tr><th>Naipe</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th></tr>
+    ${naipes.map(([c,v]) => `<tr><td>${esc(c)}</td><td class="n">${v.coralistas}</td><td class="n">${v.d17}</td><td class="n">${v.d21}</td></tr>`).join('')}
+  </table></div>
+
+  <h2>Todas as confirmações</h2>
+  <div class="tools">
+    <input id="q" placeholder="Buscar coralista ou convidado">
+    <select id="fc"><option value="">Todos os corais</option>${corais.map(([c]) => `<option>${esc(c)}</option>`).join('')}</select>
+    <select id="fn"><option value="">Todos os naipes</option>${naipes.map(([c]) => `<option>${esc(c)}</option>`).join('')}</select>
+  </div>
+  <p class="note">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>
+  <div class="scroll"><table id="tb"></table></div>`;
+  $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
+  renderTable();
+}
+
+function renderTable(){
+  const q = $('#q').value.toLowerCase(), fc = $('#fc').value, fn = $('#fn').value;
+  const rows = D.linhas.filter(r => (!fc || r.coral === fc) && (!fn || r.naipe === fn) && (!q || (r.nome + ' ' + r.convidados.join(' ')).toLowerCase().includes(q)));
+  $('#tb').innerHTML = `<tr><th>Coralista</th><th>Coral</th><th>Naipe</th><th>17</th><th>21</th><th>Qtd</th><th>Convidados</th><th>Obs. presença</th><th>Obs. convidados</th><th>Enviado</th><th>Atualizado</th></tr>` +
+    (rows.map(r => `<tr><td>${esc(r.nome)}</td><td>${esc(r.coral)}</td><td>${esc(r.naipe)}</td><td>${r.d17?'✅':'—'}</td><td>${r.d21?'✅':'—'}</td><td class="n">${r.qtd}</td>
+      <td>${r.convidados.map(esc).join('<br>')}</td><td>${esc(r.obsPresenca)}</td><td>${esc(r.obs)}</td><td>${esc(r.enviado)}</td><td>${esc(r.atualizado)}</td></tr>`).join('') ||
+     '<tr><td colspan="11" class="load">Nenhuma resposta.</td></tr>');
+}
+
+/* planilha .xlsx gerada aqui mesmo */
+$('#xlsx').onclick = () => {
+  const msg = $('#xmsg');
+  if (!D) return;
+  if (!window.XLSX){ msg.hidden = false; msg.textContent = 'Não foi possível gerar o arquivo. Use “Abrir no Sheets” e baixe por lá.'; return; }
+  const rows = D.linhas.map(r => ({
+    'Coralista': r.nome, 'Coral': r.coral, 'Naipe': r.naipe,
+    'Vai dia 17': r.d17 ? 'Sim' : 'Não', 'Vai dia 21': r.d21 ? 'Sim' : 'Não',
+    'Qtd. convidados (21)': r.qtd,
+    'Convidado 1': r.convidados[0] || '', 'Convidado 2': r.convidados[1] || '', 'Convidado 3': r.convidados[2] || '',
+    'Convidado 4': r.convidados[3] || '', 'Convidado 5': r.convidados[4] || '',
+    'Obs. presença': r.obsPresenca, 'Obs. convidados': r.obs, 'Enviado em': r.enviado, 'Atualizado em': r.atualizado
+  }));
+  const conv = [];
+  D.linhas.filter(r => r.d21).forEach(r => r.convidados.forEach(c => conv.push({ 'Convidado': c, 'Coralista': r.nome, 'Coral': r.coral })));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Confirmações');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(conv.length ? conv : [{ 'Convidado': '', 'Coralista': '', 'Coral': '' }]), 'Lista de convidados 21');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.entries(D.porCoral).map(([c,v]) => ({ 'Coral': c, 'Respostas': v.coralistas, 'Dia 17': v.d17, 'Dia 21': v.d21, 'Convidados 21': v.convidados }))), 'Por coral');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.entries(D.porNaipe || {}).map(([c,v]) => ({ 'Naipe': c, 'Respostas': v.coralistas, 'Dia 17': v.d17, 'Dia 21': v.d21 }))), 'Por naipe');
+  try {
+    XLSX.writeFile(wb, 'recital-de-natal-confirmacoes.xlsx');
+    msg.hidden = true;
+  } catch (e) {
+    msg.hidden = false; msg.textContent = 'O navegador bloqueou o download. Use “Abrir no Sheets” e baixe por lá.';
+  }
+};
+
+$('#reload').onclick = load;
+load();
+}
+</script>
+</body>
+</html>
