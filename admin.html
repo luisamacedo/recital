@@ -64,11 +64,11 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
     </div>
     <div>
       <div class="acts">
-        <button id="xlsx"><svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4L11 13.6V3zM5 19h14v2H5z"/></svg>Baixar planilha (.xlsx)</button>
+        <a id="xlsx" href="https://docs.google.com/spreadsheets/d/1sm1JVyyb1ntWqq2HQkihek1f3eSruLuhZZ0fabrqP_E/export?format=xlsx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4L11 13.6V3zM5 19h14v2H5z"/></svg>Baixar planilha (.xlsx)</a>
         <button id="reload" class="ghost">Atualizar</button>
-        <a id="planilha" class="ghost" href="#" target="_blank" rel="noopener">Abrir no Sheets</a>
+        <a id="planilha" class="ghost" href="https://docs.google.com/spreadsheets/d/1sm1JVyyb1ntWqq2HQkihek1f3eSruLuhZZ0fabrqP_E/edit" target="_blank" rel="noopener">Abrir no Google Sheets</a>
       </div>
-      <p class="msg" id="xmsg" hidden></p>
+      
     </div>
   </div>
 </header>
@@ -77,7 +77,6 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
 </main>
 <footer>Desenvolvido por @luisamacedonog</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
 const KEY = (location.hash.slice(1) || new URLSearchParams(location.search).get('k') || '').trim();
@@ -111,7 +110,6 @@ function bars(obj, cls){
 
 function render(){
   const t = D.totais;
-  $('#planilha').href = D.planilha;
   const pct = t.capacidade ? Math.min(100, Math.round(t.convidados21 / t.capacidade * 100)) : 0;
   const corais = Object.entries(D.porCoral), naipes = Object.entries(D.porNaipe || {});
   $('#app').innerHTML = `
@@ -162,34 +160,6 @@ function renderTable(){
       <td>${r.convidados.map(esc).join('<br>')}</td><td>${esc(r.obsPresenca)}</td><td>${esc(r.obs)}</td><td>${esc(r.enviado)}</td><td>${esc(r.atualizado)}</td></tr>`).join('') ||
      '<tr><td colspan="11" class="load">Nenhuma resposta.</td></tr>');
 }
-
-/* planilha .xlsx gerada aqui mesmo */
-$('#xlsx').onclick = () => {
-  const msg = $('#xmsg');
-  if (!D) return;
-  if (!window.XLSX){ msg.hidden = false; msg.textContent = 'Não foi possível gerar o arquivo. Use “Abrir no Sheets” e baixe por lá.'; return; }
-  const rows = D.linhas.map(r => ({
-    'Coralista': r.nome, 'Coral': r.coral, 'Naipe': r.naipe,
-    'Vai dia 17': r.d17 ? 'Sim' : 'Não', 'Vai dia 21': r.d21 ? 'Sim' : 'Não',
-    'Qtd. convidados (21)': r.qtd,
-    'Convidado 1': r.convidados[0] || '', 'Convidado 2': r.convidados[1] || '', 'Convidado 3': r.convidados[2] || '',
-    'Convidado 4': r.convidados[3] || '', 'Convidado 5': r.convidados[4] || '',
-    'Obs. presença': r.obsPresenca, 'Obs. convidados': r.obs, 'Enviado em': r.enviado, 'Atualizado em': r.atualizado
-  }));
-  const conv = [];
-  D.linhas.filter(r => r.d21).forEach(r => r.convidados.forEach(c => conv.push({ 'Convidado': c, 'Coralista': r.nome, 'Coral': r.coral })));
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Confirmações');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(conv.length ? conv : [{ 'Convidado': '', 'Coralista': '', 'Coral': '' }]), 'Lista de convidados 21');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.entries(D.porCoral).map(([c,v]) => ({ 'Coral': c, 'Respostas': v.coralistas, 'Dia 17': v.d17, 'Dia 21': v.d21, 'Convidados 21': v.convidados }))), 'Por coral');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.entries(D.porNaipe || {}).map(([c,v]) => ({ 'Naipe': c, 'Respostas': v.coralistas, 'Dia 17': v.d17, 'Dia 21': v.d21 }))), 'Por naipe');
-  try {
-    XLSX.writeFile(wb, 'recital-de-natal-confirmacoes.xlsx');
-    msg.hidden = true;
-  } catch (e) {
-    msg.hidden = false; msg.textContent = 'O navegador bloqueou o download. Use “Abrir no Sheets” e baixe por lá.';
-  }
-};
 
 $('#reload').onclick = load;
 load();
