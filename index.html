@@ -20,7 +20,7 @@ button{font:inherit}
 /* topo */
 .top{position:relative;color:var(--cream);padding:20px 18px 0;overflow:hidden;
   background:radial-gradient(120% 70% at 75% 0%,#a3122b 0%,#6e0c1e 45%,var(--wine) 100%)}
-.bokeh{position:absolute;inset:0;pointer-events:none;
+.bokeh{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
   background-image:radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff8 50%,transparent),
   radial-gradient(2.5px 2.5px at 58% 22%,#ffe7b0aa 50%,transparent),radial-gradient(1.5px 1.5px at 82% 12%,#fff9 50%,transparent),
   radial-gradient(2px 2px at 92% 34%,#fff7 50%,transparent),radial-gradient(1.5px 1.5px at 44% 38%,#fff6 50%,transparent),
@@ -34,7 +34,7 @@ button{font:inherit}
 .eyebrow::before{content:"";width:24px;height:4px;background:var(--gold);flex:none}
 .top .lede{font-weight:400;font-size:15px;line-height:1.3;margin:0 0 4px}
 .top .lede b{font-weight:800}
-.top h1{white-space:nowrap;font-weight:900;font-size:clamp(22px,calc(10vw - 7.5px),48px);line-height:.9;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.top h1{white-space:nowrap;font-weight:900;font-size:8vw;font-size:clamp(22px,calc(10vw - 7.5px),48px);line-height:.9;text-transform:uppercase;letter-spacing:-.02em;margin:0}
 .star{position:absolute;right:0;top:32px;width:26px;height:26px;fill:var(--gold);filter:drop-shadow(0 0 10px #e3b04b88)}
 .notes{position:absolute;right:-4px;bottom:150px;width:70px;fill:#ffffff22}
 .when{margin:10px 0 0;font-size:15px}
@@ -48,7 +48,7 @@ button{font:inherit}
 .confirm .btn{transform:none;min-height:52px;padding:12px;font-size:18px}
 .link{display:block;text-align:right;color:#f3dfe2;opacity:.8;font-weight:500;font-size:13px;padding:8px 2px 14px;text-decoration-thickness:1px;text-decoration:underline;text-underline-offset:4px;background:none;border:0;width:100%;cursor:pointer}
 .top.small{padding-bottom:16px}
-.top.small h1{font-size:clamp(22px,6.4vw,34px)}
+.top.small h1{font-size:6.4vw;font-size:clamp(22px,6.4vw,34px)}
 .top.small .lede,.top.small .confirm,.top.small .link,.top.small .star{display:none}
 .top.small .eyebrow{margin-bottom:12px}
 
@@ -123,7 +123,7 @@ main{max-width:560px;margin:0 auto;padding:8px 18px 16px}
 .dress li.n::before{content:"✕";color:var(--red)}
 
 /* modal endereço */
-.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#1c141680}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(28,20,22,.5)}
 .sheet.on{display:flex}
 .sheet>div{width:100%;max-width:560px;background:#fff;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:up .2s ease}
 @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -355,259 +355,543 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
 </div>
 <footer>Desenvolvido por @luisamacedonog</footer>
 
-<script>
+<script>"use strict";
+
+function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
 {
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const AGENDA0 = [
-  {data:'15/12',semana:'Terça',hora:'18h30',evento:'Ensaio',local:'Ari de Sá Aldeota',end:'Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE',mapa:'https://maps.app.goo.gl/Smhdp19iGYgmjmgK7',obs:'',tipo:'Ensaio'},
-  {data:'17/12',semana:'Quinta',hora:'19h',evento:'Recital de Natal',local:'Igreja de Nazaré',end:'Rua André Chaves, 165 – Montese, Fortaleza – CE',obs:'O coral chega às 18h e canta no final da missa.',tipo:'Apresentação'},
-  {data:'19/12',semana:'Sábado',hora:'14h',evento:'Ensaio geral',local:'Ari de Sá Aldeota',end:'Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE',mapa:'https://maps.app.goo.gl/Smhdp19iGYgmjmgK7',obs:'',tipo:'Ensaio'},
-  {data:'21/12',semana:'Segunda',hora:'18h',evento:'Recital de Natal',local:'Ari de Sá Aldeota',end:'Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE',mapa:'https://maps.app.goo.gl/Smhdp19iGYgmjmgK7',obs:'Chegada do coral a definir.',tipo:'Apresentação'}];
-let AG = [];
-const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const st = { id:'', nome:'', coral:'', naipe:'', d17:null, d21:null, qtd:0, convidados:['','','','',''], obs:'', obsPresenca:'' };
-let D = null, sending = false;
-
-const API_URL = "https://script.google.com/macros/s/AKfycbzNi02GArLSEn_O05ZGbrgLMjoycfSvE_Nh2vdO0jh2CagelcNFdUXvh1flX6ioGXacqA/exec";
-const callApi = (fn, args) => {
-  if (fn === 'submitRSVP')
-    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'submit', data: args[0] }) });
-  const q = fn === 'getPublicData' ? 'api=public' : fn === 'getEntry' ? 'api=entry&id=' + encodeURIComponent(args[0]) : 'api=admin&key=' + encodeURIComponent(args[0]);
-  return fetch(API_URL + '?' + q);
-};
-const api = (fn, ...args) => {
-  if (window.google && google.script && google.script.run)
-    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
-  if (window.MOCK) return window.MOCK[fn](...args);
-  return callApi(fn, args).then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'erro'); return j.data; });
-};
-
-function show(n){
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's'+n));
-  const steps = $('#steps');
-  steps.hidden = !(n >= 1 && n <= 4);
-  $('#top').classList.toggle('small', n !== 0);
-  [...steps.children].forEach((b,i) => b.classList.toggle('on', i < n));
-  window.scrollTo({top:0, behavior:'smooth'});
-  if (n === 6) loadList();
-  if (n === 4) renderResumo();
-}
-
-function renderAgenda(list){
-    const hoje = new Date(); hoje.setHours(0,0,0,0);
-    AG = list;
-  $('#agenda').innerHTML = list.map((ev, i) => {
-      const [dd, mm] = String(ev.data).split('/');
-      const past = dd && mm && new Date(hoje.getFullYear(), +mm-1, +dd) < hoje;
-      const when = [[ev.semana, ev.data].filter(Boolean).join(', '), ev.hora].filter(Boolean).map(esc).join(' · ');
-      const url = /^https:\/\//.test(ev.mapa || '') ? ev.mapa : (ev.local ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.end || (ev.local + ', Fortaleza - CE')) : '');
-      const loc = ev.local ? `<button type="button" class="map" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>${esc(ev.local)}</span><em>ver endereço ›</em></button>` : '';
-      ev._url = url;
-      const det = [when ? `<span>${when}</span>` : '', loc].filter(Boolean).join('');
-      return `<div class="ev${ev.tipo==='Apresentação'?' ap':''}${past?' past':''}"><div class="date"><b>${esc(dd)}</b><span>${esc(MES[(+mm||1)-1]||mm||'')}</span></div>
-        <div class="info"><span class="type">${esc(ev.tipo)}</span><h3>${esc(ev.evento)}</h3>${det?`<p class="wl">${det}</p>`:''}${ev.obs?`<p class="obs">${esc(ev.obs)}</p>`:''}</div></div>`;
-    }).join('') || '<p class="load">Agenda em breve.</p>';
-}
-function load(){
-  renderAgenda(AGENDA0);
-  api('getPublicData').then(d => {
-    D = d;
-    $('#titulo').textContent = d.titulo;
-    $('#subtitulo').textContent = d.subtitulo;
-    document.querySelectorAll('.max').forEach(e => e.textContent = d.max);
-    if (d.aviso){ $('#aviso').textContent = d.aviso; }
-    if (d.corais && d.corais.length){ const cur = $('#coral').value; $('#coral').innerHTML = '<option value="">Toque para escolher</option>' + d.corais.map(c => `<option>${esc(c)}</option>`).join(''); $('#coral').value = cur; }
-    renderAgenda(d.agenda && d.agenda.length ? d.agenda : AGENDA0);
-    if (d.pdf){ const a = $('#pdf'); a.href = d.pdf; a.textContent = 'Baixar PDF das letras'; a.removeAttribute('aria-disabled'); }
-    if (!d.aberto){ $('#start').disabled = true; $('#start').textContent = 'Confirmações encerradas'; }
-  }).catch(() => {});
-}
-
-/* dias */
-const DIAS = [
-  {k:'d17', t:'Quinta, 17/12', p:'Igreja de Nazaré · missa às 19h · chegada às 18h · cantamos no final da missa'},
-  {k:'d21', t:'Segunda, 21/12', p:'Ari de Sá Aldeota · 18h · chegada a definir'}
-];
-$('#dias').innerHTML = DIAS.map(d => `<div class="day"><h3>${d.t}</h3><p>${d.p}</p>
-  <div class="yn"><button class="choice sim" data-k="${d.k}" data-v="1" aria-pressed="false">Sim, vou</button>
-  <button class="choice nao" data-k="${d.k}" data-v="0" aria-pressed="false">Não vou</button></div></div>`).join('');
-$('#dias').addEventListener('click', e => {
-  const b = e.target.closest('.choice'); if (!b) return;
-  st[b.dataset.k] = b.dataset.v === '1';
-  document.querySelectorAll(`.choice[data-k=${b.dataset.k}]`).forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#e2').classList.remove('on');
-});
-
-/* convidados */
-function renderGuests(){
-  const max = D ? D.max : 5;
-  $('#qtd').textContent = st.qtd;
-  $('#menos').disabled = st.qtd <= 0;
-  $('#mais').disabled = st.qtd >= max;
-  const box = $('#guests');
-  while (box.children.length < st.qtd){
-    const i = box.children.length;
-    const row = document.createElement('div'); row.className = 'guest';
-    row.innerHTML = `<span>${i+1}</span><input aria-label="Nome do convidado ${i+1}" placeholder="Nome do convidado ${i+1}" maxlength="80">`;
-    const inp = row.querySelector('input'); inp.value = st.convidados[i] || '';
-    inp.addEventListener('input', () => st.convidados[i] = inp.value);
-    box.appendChild(row);
-  }
-  while (box.children.length > st.qtd) box.lastElementChild.remove();
-}
-$('#mais').onclick = () => { st.qtd++; renderGuests(); const l = $('#guests').lastElementChild; l && l.querySelector('input').focus(); };
-$('#menos').onclick = () => { st.qtd--; renderGuests(); };
-
-function err(id, msg){ const e = $(id); e.textContent = msg; e.classList.add('on'); }
-
-function next(to){
-  if (to === 2){
-    st.nome = $('#nome').value.trim().replace(/\s+/g,' ');
-    st.coral = $('#coral').value;
-    st.naipe = $('#naipe').value;
-    if (st.nome.length < 3) return err('#e1', 'Escreva o seu nome completo.');
-    if (!st.coral) return err('#e1', 'Escolha o seu coral.');
-    if (!st.naipe) return err('#e1', 'Escolha o seu naipe.');
-    $('#e1').classList.remove('on');
-  }
-  if (to === 3){
-    if (st.d17 === null || st.d21 === null) return err('#e2', 'Responda os dois dias.');
-    if (!st.d17 && !st.d21 && !st.id) return err('#e2', 'Você marcou que não vai em nenhum dia. Se for isso mesmo, não precisa enviar.');
-    st.obsPresenca = $('#obsP').value.trim();
-    $('#e2').classList.remove('on');
-    if (!st.d21) return show(4);
-  }
-  if (to === 4){
-    st.obs = $('#obs').value.trim();
-    const vazios = st.convidados.slice(0, st.qtd).filter(n => !String(n).trim()).length;
-    if (vazios) return err('#e3', 'Escreva o nome de cada convidado, ou diminua a quantidade.');
-    $('#e3').classList.remove('on');
-  }
-  show(to);
-}
-document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => next(+b.dataset.next));
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
-$('#back4').onclick = () => show(st.d21 ? 3 : 2);
-$('#start').onclick = () => show(1);
-$('#pdf').addEventListener('click', e => { if ($('#pdf').getAttribute('aria-disabled')) e.preventDefault(); });
-$('#verLista').onclick = $('#verLista2').onclick = () => show(6);
-
-function renderResumo(){
-  const conv = st.d21 ? st.convidados.slice(0, st.qtd).filter(String) : [];
-  $('#resumo').innerHTML = `
-    <dt>Nome</dt><dd>${esc(st.nome)}</dd>
-    <dt>Coral</dt><dd>${esc(st.coral)}</dd>
-    <dt>Naipe</dt><dd>${esc(st.naipe)}</dd>
-    <dt>Dia 17 · Igreja de Nazaré</dt><dd>${st.d17 ? '✅ Vou' : '— Não vou'}</dd>
-    <dt>Dia 21 · Ari de Sá Aldeota</dt><dd>${st.d21 ? '✅ Vou' : '— Não vou'}</dd>
-    ${st.obsPresenca ? `<dt>Observação sobre a presença</dt><dd>${esc(st.obsPresenca)}</dd>` : ''}
-    ${st.d21 ? `<dt>Convidados no dia 21 (${conv.length})</dt><dd>${conv.length ? conv.map(esc).join('<br>') : 'Nenhum'}</dd>` : ''}
-    ${st.obs && st.d21 ? `<dt>Observação sobre convidados</dt><dd>${esc(st.obs)}</dd>` : ''}`;
-  $('#e4').classList.remove('on');
-}
-
-$('#enviar').onclick = () => {
-  if (sending) return; sending = true;
-  const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
-  const payload = { id: st.id, nome: st.nome, coral: st.coral, naipe: st.naipe, d17: st.d17, d21: st.d21,
-    convidados: st.d21 ? st.convidados.slice(0, st.qtd) : [], obs: st.d21 ? st.obs : '', obsPresenca: st.obsPresenca };
-  api('submitRSVP', payload).then(r => {
-    if (r.ok){
-      $('#okTit').textContent = st.id ? 'Confirmação atualizada!' : 'Presença confirmada!';
-      $('#okMsg').textContent = `Obrigado, ${st.nome.split(' ')[0]}! Nos vemos no palco 🎶`;
-      resetForm();
-      show(5);
-    } else err('#e4', r.msg);
-  }).catch(() => err('#e4', 'A internet falhou. Toque em enviar de novo.'))
-    .finally(() => { sending = false; b.disabled = false; b.textContent = 'Enviar confirmação'; });
-};
-
-/* lista */
-let LISTA = [];
-function loadList(){
-  $('#lista').innerHTML = '<p class="load">Carregando…</p>';
-  api('getPublicData').then(d => {
-    D = d; LISTA = d.lista;
-    const t = d.totais;
-    $('#tot').innerHTML = `<div><b>${t.coralistas17}</b><span>coralistas no dia 17</span></div>
-      <div><b>${t.coralistas21}</b><span>coralistas no dia 21</span></div>`;
-    renderList();
-  });
-}
-function renderList(){
-  const q = $('#busca').value.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-  const items = LISTA.filter(r => !q || (r.nome + ' ' + r.convidados.join(' ')).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q));
-  if (!items.length){ $('#lista').innerHTML = `<p class="load">${LISTA.length ? 'Ninguém com esse nome.' : 'Ainda ninguém confirmou. Seja o primeiro! 🎄'}</p>`; return; }
-  const by = {};
-  items.forEach(r => (by[r.coral] = by[r.coral] || []).push(r));
-  $('#lista').innerHTML = Object.keys(by).sort().map(c => `<div class="grp"><h3>${esc(c)} (${by[c].length})</h3>` +
-    by[c].sort((a,b) => a.nome.localeCompare(b.nome)).map(r => `<div class="who"><button class="ed" data-id="${esc(r.id)}">editar</button><b>${esc(r.nome)}</b>${r.naipe ? ` <span class="np">${esc(r.naipe)}</span>` : ''}
-      <div class="tags">${r.d17?'<span class="tag">Dia 17</span>':''}${r.d21?'<span class="tag r">Dia 21</span>':''}${r.d21?`<span class="tag r">${r.qtd} convidado${r.qtd===1?'':'s'}</span>`:''}</div>
-      ${r.convidados.length ? `<p>${r.convidados.map(esc).join(', ')}</p>` : ''}</div>`).join('') + '</div>').join('');
-}
-$('#busca').addEventListener('input', renderList);
-
-/* editar confirmação */
-function resetForm(){
-  Object.assign(st, { id:'', nome:'', coral:'', naipe:'', d17:null, d21:null, qtd:0, convidados:['','','','',''], obs:'', obsPresenca:'' });
-  $('#nome').value = ''; $('#coral').value = ''; $('#naipe').value = ''; $('#obs').value = ''; $('#obsP').value = '';
-  document.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', 'false'));
-  $('#guests').innerHTML = ''; renderGuests();
-  $('#editing').hidden = true;
-}
-$('#start').addEventListener('click', () => { if (st.id) resetForm(); });
-$('#lista').addEventListener('click', e => {
-  const b = e.target.closest('.ed'); if (!b) return;
-  b.textContent = 'abrindo…';
-  api('getEntry', b.dataset.id).then(r => {
-    if (!r) { b.textContent = 'editar'; return; }
-    resetForm();
-    Object.assign(st, { id: r.id, nome: r.nome, coral: r.coral, naipe: r.naipe || '', d17: r.d17, d21: r.d21, obs: r.obs || '', obsPresenca: r.obsPresenca || '' });
-    r.convidados.forEach((n, i) => st.convidados[i] = n);
-    st.qtd = r.convidados.length;
-    $('#nome').value = r.nome; $('#coral').value = r.coral; $('#naipe').value = r.naipe || ''; $('#obs').value = st.obs; $('#obsP').value = st.obsPresenca;
-    document.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.v === '1') === st[x.dataset.k])));
-    $('#guests').innerHTML = ''; renderGuests();
-    $('#editing').hidden = false;
-    $('#editing').textContent = 'Você está editando a confirmação de ' + r.nome + '. Se alguém desistiu, é só tirar o nome. Se você não vai mais, marque “Não vou” nos dois dias.';
-    show(1);
-  }).catch(() => b.textContent = 'editar');
-});
-
-/* modal de endereço */
-$('#agenda').addEventListener('click', e => {
-  const b = e.target.closest('.map'); if (!b) return;
-  const ev = AG[+b.dataset.i]; if (!ev) return;
-  $('#shT').textContent = ev.local;
-  $('#shW').textContent = [[ev.semana, ev.data].filter(Boolean).join(', '), ev.hora, ev.evento].filter(Boolean).join(' · ');
-  $('#shA').textContent = ev.end || ev.local + ', Fortaleza – CE';
-  $('#shM').href = ev._url;
-  $('#shC').textContent = 'Copiar endereço';
-  $('#sheet').classList.add('on');
-  $('#shX').focus();
-});
-const closeSheet = () => $('#sheet').classList.remove('on');
-$('#shX').onclick = closeSheet;
-$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
-$('#shC').onclick = () => {
-  const t = $('#shA').textContent;
-  const done = () => { $('#shC').textContent = 'Copiado ✓'; setTimeout(() => $('#shC').textContent = 'Copiar endereço', 2000); };
-  const legacy = () => {
-    const ta = document.createElement('textarea');
-    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
-    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    ta.remove(); return ok;
+  var show = function show(n) {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) {
+        return s.classList.toggle('on', s.id === 's' + n);
+      });
+      var steps = $('#steps');
+      if (steps) {
+        steps.hidden = !(n >= 1 && n <= 4);
+        Array.prototype.forEach.call(steps.children, function (b, i) {
+          return b.classList.toggle('on', i < n);
+        });
+      }
+      var top = $('#top');
+      if (top) top.classList.toggle('small', n !== 0);
+    } catch (e) {
+      report(e, 'show');
+    }
+    try {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    } catch (e) {
+      try {
+        window.scrollTo(0, 0);
+      } catch (_) {}
+    }
+    if (n === 6) loadList();
+    if (n === 4) renderResumo();
   };
-  if (legacy()) return done();
-  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { $('#shC').textContent = 'Não deu para copiar'; });
-};
+  /* registra erros na planilha (aba Erros) para diagnóstico */
+  var report = function report(e, where) {
+    try {
+      var msg = e && (e.message || e.reason && e.reason.message) || String(e);
+      var data = {
+        msg: String(msg).slice(0, 300),
+        where: where || '',
+        ua: navigator.userAgent,
+        url: location.href,
+        t: new Date().toString()
+      };
+      if (typeof API_URL !== 'undefined' && !(window.google && google.script)) fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+          fn: 'log',
+          data: data
+        })
+      }).catch(function () {});
+    } catch (_) {}
+  };
+  var renderAgenda = function renderAgenda(list) {
+    var hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    AG = list;
+    $('#agenda').innerHTML = list.map(function (ev, i) {
+      var _String$split = String(ev.data).split('/'),
+        _String$split2 = _slicedToArray(_String$split, 2),
+        dd = _String$split2[0],
+        mm = _String$split2[1];
+      var past = dd && mm && new Date(hoje.getFullYear(), +mm - 1, +dd) < hoje;
+      var when = [[ev.semana, ev.data].filter(Boolean).join(', '), ev.hora].filter(Boolean).map(esc).join(' · ');
+      var url = /^https:\/\//.test(ev.mapa || '') ? ev.mapa : ev.local ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.end || ev.local + ', Fortaleza - CE') : '';
+      var loc = ev.local ? "<button type=\"button\" class=\"map\" data-i=\"".concat(i, "\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\"/></svg><span>").concat(esc(ev.local), "</span><em>ver endere\xE7o \u203A</em></button>") : '';
+      ev._url = url;
+      var det = [when ? "<span>".concat(when, "</span>") : '', loc].filter(Boolean).join('');
+      return "<div class=\"ev".concat(ev.tipo === 'Apresentação' ? ' ap' : '').concat(past ? ' past' : '', "\"><div class=\"date\"><b>").concat(esc(dd), "</b><span>").concat(esc(MES[(+mm || 1) - 1] || mm || ''), "</span></div>\n        <div class=\"info\"><span class=\"type\">").concat(esc(ev.tipo), "</span><h3>").concat(esc(ev.evento), "</h3>").concat(det ? "<p class=\"wl\">".concat(det, "</p>") : '').concat(ev.obs ? "<p class=\"obs\">".concat(esc(ev.obs), "</p>") : '', "</div></div>");
+    }).join('') || '<p class="load">Agenda em breve.</p>';
+  };
+  var load = function load() {
+    renderAgenda(AGENDA0);
+    api('getPublicData').then(function (d) {
+      D = d;
+      $('#titulo').textContent = d.titulo;
+      $('#subtitulo').textContent = d.subtitulo;
+      document.querySelectorAll('.max').forEach(function (e) {
+        return e.textContent = d.max;
+      });
+      if (d.aviso) {
+        $('#aviso').textContent = d.aviso;
+      }
+      if (d.corais && d.corais.length) {
+        var cur = $('#coral').value;
+        $('#coral').innerHTML = '<option value="">Toque para escolher</option>' + d.corais.map(function (c) {
+          return "<option>".concat(esc(c), "</option>");
+        }).join('');
+        $('#coral').value = cur;
+      }
+      renderAgenda(d.agenda && d.agenda.length ? d.agenda : AGENDA0);
+      if (d.pdf) {
+        var a = $('#pdf');
+        a.href = d.pdf;
+        a.textContent = 'Baixar PDF das letras';
+        a.removeAttribute('aria-disabled');
+      }
+      if (!d.aberto) {
+        $('#start').disabled = true;
+        $('#start').textContent = 'Confirmações encerradas';
+      }
+    }).catch(function () {});
+  };
+  /* dias */
+  /* convidados */
+  var renderGuests = function renderGuests() {
+    var max = D ? D.max : 5;
+    $('#qtd').textContent = st.qtd;
+    $('#menos').disabled = st.qtd <= 0;
+    $('#mais').disabled = st.qtd >= max;
+    var box = $('#guests');
+    var _loop = function _loop() {
+      var i = box.children.length;
+      var row = document.createElement('div');
+      row.className = 'guest';
+      row.innerHTML = "<span>".concat(i + 1, "</span><input aria-label=\"Nome do convidado ").concat(i + 1, "\" placeholder=\"Nome do convidado ").concat(i + 1, "\" maxlength=\"80\">");
+      var inp = row.querySelector('input');
+      inp.value = st.convidados[i] || '';
+      inp.addEventListener('input', function () {
+        return st.convidados[i] = inp.value;
+      });
+      box.appendChild(row);
+    };
+    while (box.children.length < st.qtd) {
+      _loop();
+    }
+    while (box.children.length > st.qtd) box.lastElementChild.remove();
+  };
+  var err = function err(id, msg) {
+    var e = $(id);
+    e.textContent = msg;
+    e.classList.add('on');
+  };
+  var next = function next(to) {
+    if (to === 2) {
+      st.nome = $('#nome').value.trim().replace(/\s+/g, ' ');
+      st.coral = $('#coral').value;
+      st.naipe = $('#naipe').value;
+      if (st.nome.length < 3) return err('#e1', 'Escreva o seu nome completo.');
+      if (!st.coral) return err('#e1', 'Escolha o seu coral.');
+      if (!st.naipe) return err('#e1', 'Escolha o seu naipe.');
+      $('#e1').classList.remove('on');
+    }
+    if (to === 3) {
+      if (st.d17 === null || st.d21 === null) return err('#e2', 'Responda os dois dias.');
+      if (!st.d17 && !st.d21 && !st.id) return err('#e2', 'Você marcou que não vai em nenhum dia. Se for isso mesmo, não precisa enviar.');
+      st.obsPresenca = $('#obsP').value.trim();
+      $('#e2').classList.remove('on');
+      if (!st.d21) return show(4);
+    }
+    if (to === 4) {
+      st.obs = $('#obs').value.trim();
+      var vazios = st.convidados.slice(0, st.qtd).filter(function (n) {
+        return !String(n).trim();
+      }).length;
+      if (vazios) return err('#e3', 'Escreva o nome de cada convidado, ou diminua a quantidade.');
+      $('#e3').classList.remove('on');
+    }
+    show(to);
+  };
+  var renderResumo = function renderResumo() {
+    var conv = st.d21 ? st.convidados.slice(0, st.qtd).filter(String) : [];
+    $('#resumo').innerHTML = "\n    <dt>Nome</dt><dd>".concat(esc(st.nome), "</dd>\n    <dt>Coral</dt><dd>").concat(esc(st.coral), "</dd>\n    <dt>Naipe</dt><dd>").concat(esc(st.naipe), "</dd>\n    <dt>Dia 17 \xB7 Igreja de Nazar\xE9</dt><dd>").concat(st.d17 ? '✅ Vou' : '— Não vou', "</dd>\n    <dt>Dia 21 \xB7 Ari de S\xE1 Aldeota</dt><dd>").concat(st.d21 ? '✅ Vou' : '— Não vou', "</dd>\n    ").concat(st.obsPresenca ? "<dt>Observa\xE7\xE3o sobre a presen\xE7a</dt><dd>".concat(esc(st.obsPresenca), "</dd>") : '', "\n    ").concat(st.d21 ? "<dt>Convidados no dia 21 (".concat(conv.length, ")</dt><dd>").concat(conv.length ? conv.map(esc).join('<br>') : 'Nenhum', "</dd>") : '', "\n    ").concat(st.obs && st.d21 ? "<dt>Observa\xE7\xE3o sobre convidados</dt><dd>".concat(esc(st.obs), "</dd>") : '');
+    $('#e4').classList.remove('on');
+  };
+  var loadList = function loadList() {
+    $('#lista').innerHTML = '<p class="load">Carregando…</p>';
+    api('getPublicData').then(function (d) {
+      D = d;
+      LISTA = d.lista;
+      var t = d.totais;
+      $('#tot').innerHTML = "<div><b>".concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n      <div><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>");
+      renderList();
+    });
+  };
+  var renderList = function renderList() {
+    var q = $('#busca').value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    var items = LISTA.filter(function (r) {
+      return !q || (r.nome + ' ' + r.convidados.join(' ')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(q);
+    });
+    if (!items.length) {
+      $('#lista').innerHTML = "<p class=\"load\">".concat(LISTA.length ? 'Ninguém com esse nome.' : 'Ainda ninguém confirmou. Seja o primeiro! 🎄', "</p>");
+      return;
+    }
+    var by = {};
+    items.forEach(function (r) {
+      return (by[r.coral] = by[r.coral] || []).push(r);
+    });
+    $('#lista').innerHTML = Object.keys(by).sort().map(function (c) {
+      return "<div class=\"grp\"><h3>".concat(esc(c), " (").concat(by[c].length, ")</h3>") + by[c].sort(function (a, b) {
+        return a.nome.localeCompare(b.nome);
+      }).map(function (r) {
+        return "<div class=\"who\"><button class=\"ed\" data-id=\"".concat(esc(r.id), "\">editar</button><b>").concat(esc(r.nome), "</b>").concat(r.naipe ? " <span class=\"np\">".concat(esc(r.naipe), "</span>") : '', "\n      <div class=\"tags\">").concat(r.d17 ? '<span class="tag">Dia 17</span>' : '').concat(r.d21 ? '<span class="tag r">Dia 21</span>' : '').concat(r.d21 ? "<span class=\"tag r\">".concat(r.qtd, " convidado").concat(r.qtd === 1 ? '' : 's', "</span>") : '', "</div>\n      ").concat(r.convidados.length ? "<p>".concat(r.convidados.map(esc).join(', '), "</p>") : '', "</div>");
+      }).join('') + '</div>';
+    }).join('');
+  };
+  /* editar confirmação */
+  var resetForm = function resetForm() {
+    Object.assign(st, {
+      id: '',
+      nome: '',
+      coral: '',
+      naipe: '',
+      d17: null,
+      d21: null,
+      qtd: 0,
+      convidados: ['', '', '', '', ''],
+      obs: '',
+      obsPresenca: ''
+    });
+    $('#nome').value = '';
+    $('#coral').value = '';
+    $('#naipe').value = '';
+    $('#obs').value = '';
+    $('#obsP').value = '';
+    document.querySelectorAll('.choice').forEach(function (x) {
+      return x.setAttribute('aria-pressed', 'false');
+    });
+    $('#guests').innerHTML = '';
+    renderGuests();
+    $('#editing').hidden = true;
+  };
+  var $ = function $(s) {
+    return document.querySelector(s);
+  };
+  var esc = function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c];
+    });
+  };
+  var AGENDA0 = [{
+    data: '15/12',
+    semana: 'Terça',
+    hora: '18h30',
+    evento: 'Ensaio',
+    local: 'Ari de Sá Aldeota',
+    end: 'Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE',
+    mapa: 'https://maps.app.goo.gl/Smhdp19iGYgmjmgK7',
+    obs: '',
+    tipo: 'Ensaio'
+  }, {
+    data: '17/12',
+    semana: 'Quinta',
+    hora: '19h',
+    evento: 'Recital de Natal',
+    local: 'Igreja de Nazaré',
+    end: 'Rua André Chaves, 165 – Montese, Fortaleza – CE',
+    obs: 'O coral chega às 18h e canta no final da missa.',
+    tipo: 'Apresentação'
+  }, {
+    data: '19/12',
+    semana: 'Sábado',
+    hora: '14h',
+    evento: 'Ensaio geral',
+    local: 'Ari de Sá Aldeota',
+    end: 'Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE',
+    mapa: 'https://maps.app.goo.gl/Smhdp19iGYgmjmgK7',
+    obs: '',
+    tipo: 'Ensaio'
+  }, {
+    data: '21/12',
+    semana: 'Segunda',
+    hora: '18h',
+    evento: 'Recital de Natal',
+    local: 'Ari de Sá Aldeota',
+    end: 'Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE',
+    mapa: 'https://maps.app.goo.gl/Smhdp19iGYgmjmgK7',
+    obs: 'Chegada do coral a definir.',
+    tipo: 'Apresentação'
+  }];
+  var AG = [];
+  var MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  var st = {
+    id: '',
+    nome: '',
+    coral: '',
+    naipe: '',
+    d17: null,
+    d21: null,
+    qtd: 0,
+    convidados: ['', '', '', '', ''],
+    obs: '',
+    obsPresenca: ''
+  };
+  var D = null,
+    sending = false;
+  var API_URL = "https://script.google.com/macros/s/AKfycbzNi02GArLSEn_O05ZGbrgLMjoycfSvE_Nh2vdO0jh2CagelcNFdUXvh1flX6ioGXacqA/exec";
+  var callApi = function callApi(fn, args) {
+    if (fn === 'submitRSVP') return fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        fn: 'submit',
+        data: args[0]
+      })
+    });
+    var q = fn === 'getPublicData' ? 'api=public' : fn === 'getEntry' ? 'api=entry&id=' + encodeURIComponent(args[0]) : 'api=admin&key=' + encodeURIComponent(args[0]);
+    return fetch(API_URL + '?' + q);
+  };
+  var api = function api(fn) {
+    var _window$MOCK;
+    for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+      args[_key - 1] = arguments[_key];
+    }
+    if (window.google && google.script && google.script.run) return new Promise(function (res, rej) {
+      var _google$script$run$wi;
+      return (_google$script$run$wi = google.script.run.withSuccessHandler(res).withFailureHandler(rej))[fn].apply(_google$script$run$wi, args);
+    });
+    if (window.MOCK) return (_window$MOCK = window.MOCK)[fn].apply(_window$MOCK, args);
+    return callApi(fn, args).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || 'erro');
+      return j.data;
+    });
+  };
+  window.addEventListener('error', function (ev) {
+    return report(ev.error || ev.message, 'window');
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    return report(ev.reason, 'promise');
+  });
+  var DIAS = [{
+    k: 'd17',
+    t: 'Quinta, 17/12',
+    p: 'Igreja de Nazaré · missa às 19h · chegada às 18h · cantamos no final da missa'
+  }, {
+    k: 'd21',
+    t: 'Segunda, 21/12',
+    p: 'Ari de Sá Aldeota · 18h · chegada a definir'
+  }];
+  $('#dias').innerHTML = DIAS.map(function (d) {
+    return "<div class=\"day\"><h3>".concat(d.t, "</h3><p>").concat(d.p, "</p>\n  <div class=\"yn\"><button class=\"choice sim\" data-k=\"").concat(d.k, "\" data-v=\"1\" aria-pressed=\"false\">Sim, vou</button>\n  <button class=\"choice nao\" data-k=\"").concat(d.k, "\" data-v=\"0\" aria-pressed=\"false\">N\xE3o vou</button></div></div>");
+  }).join('');
+  $('#dias').addEventListener('click', function (e) {
+    var b = e.target.closest('.choice');
+    if (!b) return;
+    st[b.dataset.k] = b.dataset.v === '1';
+    document.querySelectorAll(".choice[data-k=".concat(b.dataset.k, "]")).forEach(function (x) {
+      return x.setAttribute('aria-pressed', x === b);
+    });
+    $('#e2').classList.remove('on');
+  });
+  $('#mais').onclick = function () {
+    st.qtd++;
+    renderGuests();
+    var l = $('#guests').lastElementChild;
+    l && l.querySelector('input').focus();
+  };
+  $('#menos').onclick = function () {
+    st.qtd--;
+    renderGuests();
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-next]'), function (b) {
+    return b.addEventListener('click', function () {
+      try {
+        next(+b.dataset.next);
+      } catch (e) {
+        report(e, 'next' + b.dataset.next);
+        var box = b.closest('.screen') && b.closest('.screen').querySelector('.err');
+        if (box) {
+          box.textContent = 'Algo deu errado aqui. Tente de novo ou fale com a organização. (' + (e && e.message || e) + ')';
+          box.classList.add('on');
+        }
+      }
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    return b.onclick = function () {
+      return show(+b.dataset.go);
+    };
+  });
+  $('#back4').onclick = function () {
+    return show(st.d21 ? 3 : 2);
+  };
+  $('#start').onclick = function () {
+    return show(1);
+  };
+  $('#pdf').addEventListener('click', function (e) {
+    if ($('#pdf').getAttribute('aria-disabled')) e.preventDefault();
+  });
+  $('#verLista').onclick = $('#verLista2').onclick = function () {
+    return show(6);
+  };
+  $('#enviar').onclick = function () {
+    if (sending) return;
+    sending = true;
+    var b = $('#enviar');
+    b.disabled = true;
+    b.textContent = 'Enviando…';
+    var payload = {
+      id: st.id,
+      nome: st.nome,
+      coral: st.coral,
+      naipe: st.naipe,
+      d17: st.d17,
+      d21: st.d21,
+      convidados: st.d21 ? st.convidados.slice(0, st.qtd) : [],
+      obs: st.d21 ? st.obs : '',
+      obsPresenca: st.obsPresenca
+    };
+    api('submitRSVP', payload).then(function (r) {
+      if (r.ok) {
+        $('#okTit').textContent = st.id ? 'Confirmação atualizada!' : 'Presença confirmada!';
+        $('#okMsg').textContent = "Obrigado, ".concat(st.nome.split(' ')[0], "! Nos vemos no palco \uD83C\uDFB6");
+        resetForm();
+        show(5);
+      } else err('#e4', r.msg);
+    }).catch(function () {
+      return err('#e4', 'A internet falhou. Toque em enviar de novo.');
+    }).then(function () {
+      sending = false;
+      b.disabled = false;
+      b.textContent = 'Enviar confirmação';
+    });
+  };
 
-renderGuests();
-load();
+  /* lista */
+  var LISTA = [];
+  $('#busca').addEventListener('input', renderList);
+  $('#start').addEventListener('click', function () {
+    if (st.id) resetForm();
+  });
+  $('#lista').addEventListener('click', function (e) {
+    var b = e.target.closest('.ed');
+    if (!b) return;
+    b.textContent = 'abrindo…';
+    api('getEntry', b.dataset.id).then(function (r) {
+      if (!r) {
+        b.textContent = 'editar';
+        return;
+      }
+      resetForm();
+      Object.assign(st, {
+        id: r.id,
+        nome: r.nome,
+        coral: r.coral,
+        naipe: r.naipe || '',
+        d17: r.d17,
+        d21: r.d21,
+        obs: r.obs || '',
+        obsPresenca: r.obsPresenca || ''
+      });
+      r.convidados.forEach(function (n, i) {
+        return st.convidados[i] = n;
+      });
+      st.qtd = r.convidados.length;
+      $('#nome').value = r.nome;
+      $('#coral').value = r.coral;
+      $('#naipe').value = r.naipe || '';
+      $('#obs').value = st.obs;
+      $('#obsP').value = st.obsPresenca;
+      document.querySelectorAll('.choice').forEach(function (x) {
+        return x.setAttribute('aria-pressed', String(x.dataset.v === '1' === st[x.dataset.k]));
+      });
+      $('#guests').innerHTML = '';
+      renderGuests();
+      $('#editing').hidden = false;
+      $('#editing').textContent = 'Você está editando a confirmação de ' + r.nome + '. Se alguém desistiu, é só tirar o nome. Se você não vai mais, marque “Não vou” nos dois dias.';
+      show(1);
+    }).catch(function () {
+      return b.textContent = 'editar';
+    });
+  });
+
+  /* modal de endereço */
+  $('#agenda').addEventListener('click', function (e) {
+    var b = e.target.closest('.map');
+    if (!b) return;
+    var ev = AG[+b.dataset.i];
+    if (!ev) return;
+    $('#shT').textContent = ev.local;
+    $('#shW').textContent = [[ev.semana, ev.data].filter(Boolean).join(', '), ev.hora, ev.evento].filter(Boolean).join(' · ');
+    $('#shA').textContent = ev.end || ev.local + ', Fortaleza – CE';
+    $('#shM').href = ev._url;
+    $('#shC').textContent = 'Copiar endereço';
+    $('#sheet').classList.add('on');
+    $('#shX').focus();
+  });
+  var closeSheet = function closeSheet() {
+    return $('#sheet').classList.remove('on');
+  };
+  $('#shX').onclick = closeSheet;
+  $('#sheet').addEventListener('click', function (e) {
+    if (e.target.id === 'sheet') closeSheet();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSheet();
+  });
+  $('#shC').onclick = function () {
+    var t = $('#shA').textContent;
+    var done = function done() {
+      $('#shC').textContent = 'Copiado ✓';
+      setTimeout(function () {
+        return $('#shC').textContent = 'Copiar endereço';
+      }, 2000);
+    };
+    var legacy = function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {}
+      ta.remove();
+      return ok;
+    };
+    if (legacy()) return done();
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {
+      $('#shC').textContent = 'Não deu para copiar';
+    });
+  };
+  renderGuests();
+  load();
 }
+
 </script>
 </body>
 </html>

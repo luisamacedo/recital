@@ -17,7 +17,7 @@ button,select,input{font:inherit}
 .hd{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;justify-content:space-between}
 .eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
 .eyebrow::before{content:"";width:24px;height:4px;background:var(--gold)}
-.top h1{font-weight:900;font-size:clamp(22px,6vw,36px);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.top h1{font-weight:900;font-size:28px;font-size:clamp(22px,6vw,36px);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .acts button,.acts a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:0;background:var(--cream);color:var(--wine);font-weight:800;font-size:14px;text-decoration:none;cursor:pointer}
 .acts .ghost{background:#ffffff22;color:var(--cream)}
@@ -77,93 +77,130 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
 </main>
 <footer>Desenvolvido por @luisamacedonog</footer>
 
-<script>
+<script>"use strict";
+
+function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+function _callSpread(a, e, l) { return a.apply(e, l); }
+function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 {
-const KEY = (location.hash.slice(1) || new URLSearchParams(location.search).get('k') || '').trim();
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const API_URL = "https://script.google.com/macros/s/AKfycbzNi02GArLSEn_O05ZGbrgLMjoycfSvE_Nh2vdO0jh2CagelcNFdUXvh1flX6ioGXacqA/exec";
-const callApi = (fn, args) => {
-  if (fn === 'submitRSVP')
-    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'submit', data: args[0] }) });
-  const q = fn === 'getPublicData' ? 'api=public' : fn === 'getEntry' ? 'api=entry&id=' + encodeURIComponent(args[0]) : 'api=admin&key=' + encodeURIComponent(args[0]);
-  return fetch(API_URL + '?' + q);
-};
-const api = (fn, ...a) => {
-  if (window.google && google.script && google.script.run)
-    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
-  if (window.MOCK) return window.MOCK[fn](...a);
-  return callApi(fn, a).then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'erro'); return j.data; });
-};
-let D;
-
-function load(){
-  api('getAdminData', KEY).then(d => { D = d; render(); })
-    .catch(e => $('#app').innerHTML = `<p class="load">${esc(e.message || 'Acesso negado')}</p>`);
+  var load = function load() {
+    api('getAdminData', KEY).then(function (d) {
+      D = d;
+      render();
+    }).catch(function (e) {
+      return $('#app').innerHTML = "<p class=\"load\">".concat(esc(e.message || 'Acesso negado'), "</p>");
+    });
+  };
+  var bars = function bars(obj, cls) {
+    var list = Object.entries(obj);
+    var max = _callSpread(Math.max, Math, [1].concat(_toConsumableArray(list.map(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        v = _ref2[1];
+      return v.coralistas;
+    }))));
+    return list.map(function (_ref3) {
+      var _ref4 = _slicedToArray(_ref3, 2),
+        k = _ref4[0],
+        v = _ref4[1];
+      return "<div class=\"rowbar ".concat(cls, "\"><span>").concat(esc(k), "</span><div><i style=\"width:").concat(v.coralistas / max * 100, "%\"></i></div><b>").concat(v.coralistas, "</b></div>");
+    }).join('');
+  };
+  var render = function render() {
+    var t = D.totais;
+    var pct = t.capacidade ? Math.min(100, Math.round(t.convidados21 / t.capacidade * 100)) : 0;
+    var corais = Object.entries(D.porCoral),
+      naipes = Object.entries(D.porNaipe || {});
+    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(t.convidados21, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <div class=\"two\">\n    <div><h2>Por coral</h2>").concat(bars(D.porCoral, ''), "</div>\n    <div><h2>Por naipe</h2>").concat(bars(D.porNaipe || {}, 'n'), "</div>\n  </div>\n\n  <h2>Resumo por coral</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>\n    ").concat(corais.map(function (_ref5) {
+      var _ref6 = _slicedToArray(_ref5, 2),
+        c = _ref6[0],
+        v = _ref6[1];
+      return "<tr><td>".concat(esc(c), "</td><td class=\"n\">").concat(v.coralistas, "</td><td class=\"n\">").concat(v.d17, "</td><td class=\"n\">").concat(v.d21, "</td><td class=\"n\">").concat(v.convidados, "</td></tr>");
+    }).join(''), "\n    <tr class=\"tot\"><td>Total</td><td class=\"n\">").concat(t.respostas, "</td><td class=\"n\">").concat(t.coralistas17, "</td><td class=\"n\">").concat(t.coralistas21, "</td><td class=\"n\">").concat(t.convidados21, "</td></tr>\n  </table></div>\n\n  <h2>Resumo por naipe</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Naipe</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th></tr>\n    ").concat(naipes.map(function (_ref7) {
+      var _ref8 = _slicedToArray(_ref7, 2),
+        c = _ref8[0],
+        v = _ref8[1];
+      return "<tr><td>".concat(esc(c), "</td><td class=\"n\">").concat(v.coralistas, "</td><td class=\"n\">").concat(v.d17, "</td><td class=\"n\">").concat(v.d21, "</td></tr>");
+    }).join(''), "\n  </table></div>\n\n  <h2>Todas as confirma\xE7\xF5es</h2>\n  <div class=\"tools\">\n    <input id=\"q\" placeholder=\"Buscar coralista ou convidado\">\n    <select id=\"fc\"><option value=\"\">Todos os corais</option>").concat(corais.map(function (_ref9) {
+      var _ref0 = _slicedToArray(_ref9, 1),
+        c = _ref0[0];
+      return "<option>".concat(esc(c), "</option>");
+    }).join(''), "</select>\n    <select id=\"fn\"><option value=\"\">Todos os naipes</option>").concat(naipes.map(function (_ref1) {
+      var _ref10 = _slicedToArray(_ref1, 1),
+        c = _ref10[0];
+      return "<option>".concat(esc(c), "</option>");
+    }).join(''), "</select>\n  </div>\n  <p class=\"note\">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>\n  <div class=\"scroll\"><table id=\"tb\"></table></div>");
+    $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
+    renderTable();
+  };
+  var renderTable = function renderTable() {
+    var q = $('#q').value.toLowerCase(),
+      fc = $('#fc').value,
+      fn = $('#fn').value;
+    var rows = D.linhas.filter(function (r) {
+      return (!fc || r.coral === fc) && (!fn || r.naipe === fn) && (!q || (r.nome + ' ' + r.convidados.join(' ')).toLowerCase().includes(q));
+    });
+    $('#tb').innerHTML = "<tr><th>Coralista</th><th>Coral</th><th>Naipe</th><th>17</th><th>21</th><th>Qtd</th><th>Convidados</th><th>Obs. presen\xE7a</th><th>Obs. convidados</th><th>Enviado</th><th>Atualizado</th></tr>" + (rows.map(function (r) {
+      return "<tr><td>".concat(esc(r.nome), "</td><td>").concat(esc(r.coral), "</td><td>").concat(esc(r.naipe), "</td><td>").concat(r.d17 ? '✅' : '—', "</td><td>").concat(r.d21 ? '✅' : '—', "</td><td class=\"n\">").concat(r.qtd, "</td>\n      <td>").concat(r.convidados.map(esc).join('<br>'), "</td><td>").concat(esc(r.obsPresenca), "</td><td>").concat(esc(r.obs), "</td><td>").concat(esc(r.enviado), "</td><td>").concat(esc(r.atualizado), "</td></tr>");
+    }).join('') || '<tr><td colspan="11" class="load">Nenhuma resposta.</td></tr>');
+  };
+  var KEY = (location.hash.slice(1) || new URLSearchParams(location.search).get('k') || '').trim();
+  var $ = function $(s) {
+    return document.querySelector(s);
+  };
+  var esc = function esc(s) {
+    return String(s !== null && s !== void 0 ? s : '').replace(/[&<>"']/g, function (c) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c];
+    });
+  };
+  var API_URL = "https://script.google.com/macros/s/AKfycbzNi02GArLSEn_O05ZGbrgLMjoycfSvE_Nh2vdO0jh2CagelcNFdUXvh1flX6ioGXacqA/exec";
+  var callApi = function callApi(fn, args) {
+    if (fn === 'submitRSVP') return fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        fn: 'submit',
+        data: args[0]
+      })
+    });
+    var q = fn === 'getPublicData' ? 'api=public' : fn === 'getEntry' ? 'api=entry&id=' + encodeURIComponent(args[0]) : 'api=admin&key=' + encodeURIComponent(args[0]);
+    return fetch(API_URL + '?' + q);
+  };
+  var api = function api(fn) {
+    var _window$MOCK;
+    for (var _len = arguments.length, a = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+      a[_key - 1] = arguments[_key];
+    }
+    if (window.google && google.script && google.script.run) return new Promise(function (res, rej) {
+      var _google$script$run$wi;
+      return (_google$script$run$wi = google.script.run.withSuccessHandler(res).withFailureHandler(rej))[fn].apply(_google$script$run$wi, a);
+    });
+    if (window.MOCK) return (_window$MOCK = window.MOCK)[fn].apply(_window$MOCK, a);
+    return callApi(fn, a).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || 'erro');
+      return j.data;
+    });
+  };
+  var D;
+  $('#reload').onclick = load;
+  load();
 }
 
-function bars(obj, cls){
-  const list = Object.entries(obj);
-  const max = Math.max(1, ...list.map(([,v]) => v.coralistas));
-  return list.map(([k,v]) => `<div class="rowbar ${cls}"><span>${esc(k)}</span><div><i style="width:${v.coralistas/max*100}%"></i></div><b>${v.coralistas}</b></div>`).join('');
-}
-
-function render(){
-  const t = D.totais;
-  const pct = t.capacidade ? Math.min(100, Math.round(t.convidados21 / t.capacidade * 100)) : 0;
-  const corais = Object.entries(D.porCoral), naipes = Object.entries(D.porNaipe || {});
-  $('#app').innerHTML = `
-  <div class="kpis">
-    <div class="kpi big"><b>${t.restantes === null ? '—' : t.restantes}</b><span>ingressos sobrando no dia 21</span>
-      ${t.capacidade ? `<div class="bar"><i style="width:${pct}%"></i></div><span>${t.convidados21} de ${t.capacidade} usados</span>` : `<br><span>Defina o total na aba Config da planilha</span>`}</div>
-    <div class="kpi w"><b>${t.convidados21}</b><span>convidados no dia 21</span></div>
-    <div class="kpi"><b>${t.coralistas21}</b><span>coralistas no dia 21</span></div>
-    <div class="kpi"><b>${t.coralistas17}</b><span>coralistas no dia 17</span></div>
-    <div class="kpi"><b>${t.respostas}</b><span>respostas recebidas</span></div>
-  </div>
-
-  <div class="two">
-    <div><h2>Por coral</h2>${bars(D.porCoral, '')}</div>
-    <div><h2>Por naipe</h2>${bars(D.porNaipe || {}, 'n')}</div>
-  </div>
-
-  <h2>Resumo por coral</h2>
-  <div class="scroll"><table>
-    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>
-    ${corais.map(([c,v]) => `<tr><td>${esc(c)}</td><td class="n">${v.coralistas}</td><td class="n">${v.d17}</td><td class="n">${v.d21}</td><td class="n">${v.convidados}</td></tr>`).join('')}
-    <tr class="tot"><td>Total</td><td class="n">${t.respostas}</td><td class="n">${t.coralistas17}</td><td class="n">${t.coralistas21}</td><td class="n">${t.convidados21}</td></tr>
-  </table></div>
-
-  <h2>Resumo por naipe</h2>
-  <div class="scroll"><table>
-    <tr><th>Naipe</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th></tr>
-    ${naipes.map(([c,v]) => `<tr><td>${esc(c)}</td><td class="n">${v.coralistas}</td><td class="n">${v.d17}</td><td class="n">${v.d21}</td></tr>`).join('')}
-  </table></div>
-
-  <h2>Todas as confirmações</h2>
-  <div class="tools">
-    <input id="q" placeholder="Buscar coralista ou convidado">
-    <select id="fc"><option value="">Todos os corais</option>${corais.map(([c]) => `<option>${esc(c)}</option>`).join('')}</select>
-    <select id="fn"><option value="">Todos os naipes</option>${naipes.map(([c]) => `<option>${esc(c)}</option>`).join('')}</select>
-  </div>
-  <p class="note">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>
-  <div class="scroll"><table id="tb"></table></div>`;
-  $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
-  renderTable();
-}
-
-function renderTable(){
-  const q = $('#q').value.toLowerCase(), fc = $('#fc').value, fn = $('#fn').value;
-  const rows = D.linhas.filter(r => (!fc || r.coral === fc) && (!fn || r.naipe === fn) && (!q || (r.nome + ' ' + r.convidados.join(' ')).toLowerCase().includes(q)));
-  $('#tb').innerHTML = `<tr><th>Coralista</th><th>Coral</th><th>Naipe</th><th>17</th><th>21</th><th>Qtd</th><th>Convidados</th><th>Obs. presença</th><th>Obs. convidados</th><th>Enviado</th><th>Atualizado</th></tr>` +
-    (rows.map(r => `<tr><td>${esc(r.nome)}</td><td>${esc(r.coral)}</td><td>${esc(r.naipe)}</td><td>${r.d17?'✅':'—'}</td><td>${r.d21?'✅':'—'}</td><td class="n">${r.qtd}</td>
-      <td>${r.convidados.map(esc).join('<br>')}</td><td>${esc(r.obsPresenca)}</td><td>${esc(r.obs)}</td><td>${esc(r.enviado)}</td><td>${esc(r.atualizado)}</td></tr>`).join('') ||
-     '<tr><td colspan="11" class="load">Nenhuma resposta.</td></tr>');
-}
-
-$('#reload').onclick = load;
-load();
-}
 </script>
 </body>
 </html>
