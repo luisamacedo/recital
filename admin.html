@@ -76,6 +76,12 @@ td small{color:#6b625a;font-size:12px}
 .err.on{display:block}
 .xmsg{font-size:14px;font-weight:700;margin:8px 0 0}
 .xmsg.e{color:var(--red2)}.xmsg.o{color:var(--green)}
+.xcard{margin:26px 0 0;padding:4px 16px 14px;border:2px solid var(--gold);border-radius:14px;background:var(--cream)}
+.xcard h2{margin-top:14px}
+.xcard .chips span{background:#fff}
+.xcard .note{margin:8px 0 0}
+tr.xr td{background:#fffaf0}
+.xt{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-radius:20px;padding:1px 8px;background:var(--gold);color:var(--wine);margin-right:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .chips span{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:700}
 .chips b{color:var(--wine)}
@@ -170,11 +176,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var corais = Object.entries(D.porCoral),
       naipes = Object.entries(D.porNaipe || {});
     var cats = D.extraCats || ['Ari de Sá - Patrícia', 'Convidados maestro', 'Outros'];
-    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(usados, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(usados).concat(t.capacidade ? "<small> / ".concat(t.capacidade, "</small>") : '', "</b><span>total de convidados no dia 21</span></div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados dos coralistas (dia 21)</span></div>\n    <div class=\"kpi w\"><b>").concat(ext, "</b><span>convidados extras (dia 21)</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <h2>Convidados extras \xB7 dia 21</h2>\n  <button class=\"addbtn\" id=\"openAdd\" type=\"button\">+ Adicionar convidados extras</button>\n  <p class=\"xmsg\" id=\"xm\"></p>\n  <div class=\"chips\">").concat(cats.map(function (c) {
-      return "<span>".concat(esc(c), ": <b>").concat((D.porCategoria || {})[c] || 0, "</b></span>");
-    }).join(''), "<span>Total: <b>").concat(ext, "</b></span></div>\n  <p class=\"note\">Os convidados extras entram na conta dos ingressos do dia 21.</p>\n  <div class=\"scroll\"><table>\n    <tr><th>Nome</th><th>Categoria</th><th>Qtd.</th><th>Obs.</th><th>Cadastrado</th><th></th></tr>\n    ").concat((D.extras || []).map(function (x) {
-      return "<tr><td>".concat(esc(x.nome), "</td><td>").concat(esc(x.categoria)).concat(x.origem ? "<br><small>".concat(esc(x.origem), "</small>") : '', "</td><td class=\"n\">").concat(x.qtd, "</td><td>").concat(esc(x.obs), "</td><td>").concat(esc(x.quando), "</td><td><button class=\"del\" data-id=\"").concat(esc(x.id), "\" data-nome=\"").concat(esc(x.nome), "\">remover</button></td></tr>");
-    }).join('') || '<tr><td colspan="6" class="load">Nenhum convidado extra ainda.</td></tr>', "\n  </table></div>\n\n  <div class=\"two\">\n    <div><h2>Por coral</h2>").concat(bars(D.porCoral, ''), "</div>\n    <div><h2>Por naipe</h2>").concat(bars(D.porNaipe || {}, 'n'), "</div>\n  </div>\n\n  <h2>Resumo por coral</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>\n    ").concat(corais.map(function (_ref5) {
+    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(usados, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(usados).concat(t.capacidade ? "<small> / ".concat(t.capacidade, "</small>") : '', "</b><span>total de convidados no dia 21</span></div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados dos coralistas (dia 21)</span></div>\n    <div class=\"kpi w\"><b>").concat(ext, "</b><span>convidados extras (dia 21)</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <div class=\"two\">\n    <div><h2>Por coral</h2>").concat(bars(D.porCoral, ''), "</div>\n    <div><h2>Por naipe</h2>").concat(bars(D.porNaipe || {}, 'n'), "</div>\n  </div>\n\n  <h2>Resumo por coral</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>\n    ").concat(corais.map(function (_ref5) {
       var _ref6 = _slicedToArray(_ref5, 2),
         c = _ref6[0],
         v = _ref6[1];
@@ -184,22 +186,23 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         c = _ref8[0],
         v = _ref8[1];
       return "<tr><td>".concat(esc(c), "</td><td class=\"n\">").concat(v.coralistas, "</td><td class=\"n\">").concat(v.d17, "</td><td class=\"n\">").concat(v.d21, "</td></tr>");
-    }).join(''), "\n  </table></div>\n\n  <h2>Todas as confirma\xE7\xF5es</h2>\n  <div class=\"tools\">\n    <input id=\"q\" placeholder=\"Buscar coralista ou convidado\">\n    <select id=\"fc\"><option value=\"\">Todos os corais</option>").concat(corais.map(function (_ref9) {
+    }).join(''), "\n  </table></div>\n\n  <div class=\"xcard\">\n    <h2>Convidados extras \xB7 dia 21</h2>\n    <div class=\"chips\">").concat(cats.map(function (c) {
+      return "<span>".concat(esc(c), ": <b>").concat((D.porCategoria || {})[c] || 0, "</b></span>");
+    }).join(''), "<span>Total: <b>").concat(ext, "</b></span></div>\n    <button class=\"addbtn\" id=\"openAdd\" type=\"button\">+ Adicionar convidados extras</button>\n    <p class=\"xmsg\" id=\"xm\"></p>\n    <p class=\"note\">Eles entram na conta dos ingressos do dia 21 e aparecem na tabela abaixo marcados como <b>Extra</b>.</p>\n  </div>\n\n  <h2>Todas as confirma\xE7\xF5es</h2>\n  <div class=\"tools\">\n    <input id=\"q\" placeholder=\"Buscar coralista ou convidado\">\n    <select id=\"fc\"><option value=\"\">Todos os corais</option>").concat(corais.map(function (_ref9) {
       var _ref0 = _slicedToArray(_ref9, 1),
         c = _ref0[0];
       return "<option>".concat(esc(c), "</option>");
-    }).join(''), "</select>\n    <select id=\"fn\"><option value=\"\">Todos os naipes</option>").concat(naipes.map(function (_ref1) {
+    }).join(''), "<option value=\"__extra\">Convidados extras</option></select>\n    <select id=\"fn\"><option value=\"\">Todos os naipes</option>").concat(naipes.map(function (_ref1) {
       var _ref10 = _slicedToArray(_ref1, 1),
         c = _ref10[0];
       return "<option>".concat(esc(c), "</option>");
-    }).join(''), "</select>\n  </div>\n  <p class=\"note\">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>\n  <div class=\"scroll\"><table id=\"tb\"></table></div>");
+    }).join(''), "</select>\n  </div>\n  <p class=\"note\">Para trocar um nome ou apagar uma resposta de coralista, edite a aba Respostas da planilha. Convidados extras saem pelo bot\xE3o remover.</p>\n  <div class=\"scroll\"><table id=\"tb\"></table></div>");
     $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
     $('#openAdd').onclick = openAdd;
-    Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) {
-      return b.onclick = function () {
-        return delExtra(b);
-      };
-    });
+    $('#tb').onclick = function (e) {
+      var b = e.target.closest && e.target.closest('.del');
+      if (b) delExtra(b);
+    };
     renderTable();
   };
   var xmsg = function xmsg(txt, ok) {
@@ -324,12 +327,17 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var q = $('#q').value.toLowerCase(),
       fc = $('#fc').value,
       fn = $('#fn').value;
-    var rows = D.linhas.filter(function (r) {
+    var rows = fc === '__extra' ? [] : D.linhas.filter(function (r) {
       return (!fc || r.coral === fc) && (!fn || r.naipe === fn) && (!q || (r.nome + ' ' + r.convidados.join(' ')).toLowerCase().includes(q));
     });
-    $('#tb').innerHTML = "<tr><th>Coralista</th><th>Coral</th><th>Naipe</th><th>17</th><th>21</th><th>Qtd</th><th>Convidados</th><th>Obs. presen\xE7a</th><th>Obs. convidados</th><th>Enviado</th><th>Atualizado</th></tr>" + (rows.map(function (r) {
+    var ex = (!fc || fc === '__extra') && !fn ? (D.extras || []).filter(function (x) {
+      return !q || (x.nome + ' ' + x.categoria + ' ' + (x.origem || '')).toLowerCase().includes(q);
+    }) : [];
+    $('#tb').innerHTML = "<tr><th>Coralista / convidado</th><th>Coral / categoria</th><th>Naipe</th><th>17</th><th>21</th><th>Qtd</th><th>Convidados</th><th>Obs. presen\xE7a</th><th>Obs. convidados</th><th>Enviado</th><th>Atualizado</th></tr>" + rows.map(function (r) {
       return "<tr><td>".concat(esc(r.nome), "</td><td>").concat(esc(r.coral), "</td><td>").concat(esc(r.naipe), "</td><td>").concat(r.d17 ? '✅' : '—', "</td><td>").concat(r.d21 ? '✅' : '—', "</td><td class=\"n\">").concat(r.qtd, "</td>\n      <td>").concat(r.convidados.map(esc).join('<br>'), "</td><td>").concat(esc(r.obsPresenca), "</td><td>").concat(esc(r.obs), "</td><td>").concat(esc(r.enviado), "</td><td>").concat(esc(r.atualizado), "</td></tr>");
-    }).join('') || '<tr><td colspan="11" class="load">Nenhuma resposta.</td></tr>');
+    }).join('') + ex.map(function (x) {
+      return "<tr class=\"xr\"><td>".concat(esc(x.nome), "</td><td><span class=\"xt\">Extra</span> ").concat(esc(x.categoria)).concat(x.origem ? "<br><small>".concat(esc(x.origem), "</small>") : '', "</td><td>\u2014</td><td>\u2014</td><td>\u2705</td><td class=\"n\">").concat(x.qtd, "</td>\n      <td>\u2014</td><td></td><td>").concat(esc(x.obs), "</td><td>").concat(esc(x.quando), "</td><td><button class=\"del\" data-id=\"").concat(esc(x.id), "\" data-nome=\"").concat(esc(x.nome), "\">remover</button></td></tr>");
+    }).join('') || '<tr><td colspan="11" class="load">Nenhuma resposta.</td></tr>';
   };
   var KEY = (location.hash.slice(1) || new URLSearchParams(location.search).get('k') || '').trim();
   var $ = function $(s) {
