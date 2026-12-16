@@ -51,8 +51,22 @@ tr.tot td{font-weight:800;background:var(--cream)}
 .note{font-size:13px;color:#6b625a;margin:0 0 10px}
 .load{color:#6b625a;padding:30px 0;text-align:center}
 .msg{font-size:13px;color:var(--cream);opacity:.85;margin:6px 0 0}
+/* convidados extras */
+.xform{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.xform .g{display:grid;grid-template-columns:2fr 1.3fr 90px;gap:10px}
+.xform label{display:block;font-size:13px;font-weight:800;margin:0 0 4px}
+.xform input,.xform select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;font-size:16px;background:#fff}
+.xform .obs{margin-top:10px}
+.xform button{margin-top:12px;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 3px 0 var(--red2)}
+.xform button:disabled{opacity:.5;cursor:default}
+.xmsg{font-size:14px;font-weight:700;margin:8px 0 0}
+.xmsg.e{color:var(--red2)}.xmsg.o{color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips span{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:700}
+.chips b{color:var(--wine)}
+.del{background:none;border:0;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font-size:14px}
 footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
-@media(max-width:600px){.rowbar{grid-template-columns:110px 1fr 30px}}
+@media(max-width:600px){.rowbar{grid-template-columns:110px 1fr 30px}.xform .g{grid-template-columns:1fr 90px}.xform .g .nm{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -68,7 +82,7 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
         <button id="reload" class="ghost">Atualizar</button>
         <a id="planilha" class="ghost" href="https://docs.google.com/spreadsheets/d/1sm1JVyyb1ntWqq2HQkihek1f3eSruLuhZZ0fabrqP_E/edit" target="_blank" rel="noopener">Abrir no Google Sheets</a>
       </div>
-      
+
     </div>
   </div>
 </header>
@@ -113,10 +127,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   };
   var render = function render() {
     var t = D.totais;
-    var pct = t.capacidade ? Math.min(100, Math.round(t.convidados21 / t.capacidade * 100)) : 0;
+    var ext = t.extras21 || 0,
+      usados = t.convidados21 + ext;
+    var pct = t.capacidade ? Math.min(100, Math.round(usados / t.capacidade * 100)) : 0;
     var corais = Object.entries(D.porCoral),
       naipes = Object.entries(D.porNaipe || {});
-    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(t.convidados21, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <div class=\"two\">\n    <div><h2>Por coral</h2>").concat(bars(D.porCoral, ''), "</div>\n    <div><h2>Por naipe</h2>").concat(bars(D.porNaipe || {}, 'n'), "</div>\n  </div>\n\n  <h2>Resumo por coral</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>\n    ").concat(corais.map(function (_ref5) {
+    var cats = D.extraCats || ['Ari de Sá', 'Convidados maestro'];
+    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(usados, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados dos coralistas (dia 21)</span></div>\n    <div class=\"kpi w\"><b>").concat(ext, "</b><span>convidados extras (dia 21)</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <h2>Convidados extras \xB7 dia 21</h2>\n  <form class=\"xform\" id=\"xf\" autocomplete=\"off\">\n    <div class=\"g\">\n      <div class=\"nm\"><label for=\"xn\">Nome do convidado</label><input id=\"xn\" maxlength=\"80\" placeholder=\"Ex.: Fam\xEDlia Souza\"></div>\n      <div><label for=\"xc\">Categoria</label><select id=\"xc\"><option value=\"\">Escolha</option>").concat(cats.map(function (c) {
+      return "<option>".concat(esc(c), "</option>");
+    }).join(''), "</select></div>\n      <div><label for=\"xq\">Qtd.</label><input id=\"xq\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"50\" value=\"1\"></div>\n    </div>\n    <div class=\"obs\"><label for=\"xo\">Observa\xE7\xE3o (opcional)</label><input id=\"xo\" maxlength=\"300\" placeholder=\"Ex.: Diretora da escola \xB7 Chega depois\"></div>\n    <button id=\"xb\" type=\"submit\">Adicionar convidado</button>\n    <p class=\"xmsg\" id=\"xm\"></p>\n  </form>\n  <div class=\"chips\">").concat(cats.map(function (c) {
+      return "<span>".concat(esc(c), ": <b>").concat((D.porCategoria || {})[c] || 0, "</b></span>");
+    }).join(''), "<span>Total: <b>").concat(ext, "</b></span></div>\n  <p class=\"note\">Os convidados extras entram na conta dos ingressos do dia 21.</p>\n  <div class=\"scroll\"><table>\n    <tr><th>Nome</th><th>Categoria</th><th>Qtd.</th><th>Obs.</th><th>Cadastrado</th><th></th></tr>\n    ").concat((D.extras || []).map(function (x) {
+      return "<tr><td>".concat(esc(x.nome), "</td><td>").concat(esc(x.categoria), "</td><td class=\"n\">").concat(x.qtd, "</td><td>").concat(esc(x.obs), "</td><td>").concat(esc(x.quando), "</td><td><button class=\"del\" data-id=\"").concat(esc(x.id), "\" data-nome=\"").concat(esc(x.nome), "\">remover</button></td></tr>");
+    }).join('') || '<tr><td colspan="6" class="load">Nenhum convidado extra ainda.</td></tr>', "\n  </table></div>\n\n  <div class=\"two\">\n    <div><h2>Por coral</h2>").concat(bars(D.porCoral, ''), "</div>\n    <div><h2>Por naipe</h2>").concat(bars(D.porNaipe || {}, 'n'), "</div>\n  </div>\n\n  <h2>Resumo por coral</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>\n    ").concat(corais.map(function (_ref5) {
       var _ref6 = _slicedToArray(_ref5, 2),
         c = _ref6[0],
         v = _ref6[1];
@@ -136,7 +159,69 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return "<option>".concat(esc(c), "</option>");
     }).join(''), "</select>\n  </div>\n  <p class=\"note\">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>\n  <div class=\"scroll\"><table id=\"tb\"></table></div>");
     $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
+    $('#xf').onsubmit = addExtra;
+    Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) {
+      return b.onclick = function () {
+        return delExtra(b);
+      };
+    });
     renderTable();
+  };
+  var xmsg = function xmsg(txt, ok) {
+    var m = $('#xm');
+    m.textContent = txt;
+    m.className = 'xmsg ' + (ok ? 'o' : 'e');
+  };
+  var addExtra = function addExtra(e) {
+    e.preventDefault();
+    var data = {
+      nome: $('#xn').value.trim(),
+      categoria: $('#xc').value,
+      qtd: +$('#xq').value || 1,
+      obs: $('#xo').value.trim()
+    };
+    if (data.nome.length < 2) return xmsg('Escreva o nome do convidado.');
+    if (!data.categoria) return xmsg('Escolha a categoria.');
+    var b = $('#xb');
+    b.disabled = true;
+    b.textContent = 'Salvando…';
+    api('addExtra', KEY, data).then(function (r) {
+      if (!r.ok) {
+        xmsg(r.msg);
+        b.disabled = false;
+        b.textContent = 'Adicionar convidado';
+        return;
+      }
+      var cat = data.categoria;
+      api('getAdminData', KEY).then(function (d) {
+        D = d;
+        render();
+        $('#xc').value = cat;
+        xmsg('✓ ' + data.nome + ' adicionado.', true);
+      });
+    }).catch(function () {
+      xmsg('A internet falhou. Tente de novo.');
+      b.disabled = false;
+      b.textContent = 'Adicionar convidado';
+    });
+  };
+  var delExtra = function delExtra(b) {
+    if (!confirm('Remover ' + b.dataset.nome + ' da lista de convidados extras?')) return;
+    b.textContent = 'removendo…';
+    b.disabled = true;
+    api('delExtra', KEY, b.dataset.id).then(function (r) {
+      if (!r.ok) {
+        alert(r.msg);
+        b.textContent = 'remover';
+        b.disabled = false;
+        return;
+      }
+      load();
+    }).catch(function () {
+      alert('A internet falhou. Tente de novo.');
+      b.textContent = 'remover';
+      b.disabled = false;
+    });
   };
   var renderTable = function renderTable() {
     var q = $('#q').value.toLowerCase(),
@@ -165,16 +250,29 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     });
   };
   var API_URL = "https://script.google.com/macros/s/AKfycbzNi02GArLSEn_O05ZGbrgLMjoycfSvE_Nh2vdO0jh2CagelcNFdUXvh1flX6ioGXacqA/exec";
-  var callApi = function callApi(fn, args) {
-    if (fn === 'submitRSVP') return fetch(API_URL, {
+  var post = function post(body) {
+    return fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'text/plain;charset=utf-8'
       },
-      body: JSON.stringify({
-        fn: 'submit',
-        data: args[0]
-      })
+      body: JSON.stringify(body)
+    });
+  };
+  var callApi = function callApi(fn, args) {
+    if (fn === 'submitRSVP') return post({
+      fn: 'submit',
+      data: args[0]
+    });
+    if (fn === 'addExtra') return post({
+      fn: 'extraAdd',
+      key: args[0],
+      data: args[1]
+    });
+    if (fn === 'delExtra') return post({
+      fn: 'extraDel',
+      key: args[0],
+      id: args[1]
     });
     var q = fn === 'getPublicData' ? 'api=public' : fn === 'getEntry' ? 'api=entry&id=' + encodeURIComponent(args[0]) : 'api=admin&key=' + encodeURIComponent(args[0]);
     return fetch(API_URL + '?' + q);
