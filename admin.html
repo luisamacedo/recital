@@ -53,15 +53,27 @@ tr.tot td{font-weight:800;background:var(--cream)}
 .load{color:#6b625a;padding:30px 0;text-align:center}
 .msg{font-size:13px;color:var(--cream);opacity:.85;margin:6px 0 0}
 /* convidados extras */
-.xform{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
-.xform .g{display:grid;grid-template-columns:2fr 1.3fr 90px;gap:10px}
-.xform label{display:block;font-size:13px;font-weight:800;margin:0 0 4px}
-.xform input,.xform select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;font-size:16px;background:#fff}
-.xform .obs{margin-top:10px}
-.xform .obs[hidden]{display:none}
 td small{color:#6b625a;font-size:12px}
-.xform button{margin-top:12px;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 3px 0 var(--red2)}
-.xform button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.addbtn{display:block;width:100%;max-width:420px;min-height:52px;padding:12px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 4px 0 var(--red2);margin:0 0 4px}
+.add{max-width:560px;margin:0 auto}
+.add .q{font-size:22px;font-weight:900;text-transform:uppercase;line-height:1.05;margin:6px 0 4px}
+.add .sub{color:#6b625a;margin:0 0 6px;font-size:16px}
+.add label.l{display:block;font-weight:800;font-size:17px;margin:18px 0 8px}
+.add input,.add select,.add textarea{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.add textarea{min-height:80px;resize:vertical}
+.add .opt{font-weight:500;color:#8a8077}
+.counter{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 6px}
+.counter button{width:60px;height:60px;border-radius:50%;border:0;font:700 32px/1 Montserrat,sans-serif;cursor:pointer;background:var(--red);color:#fff}
+.counter button:disabled{background:var(--line);color:#a59a90}
+.counter output{font:700 50px/1 Montserrat,sans-serif;min-width:70px;text-align:center}
+.guest{display:flex;gap:10px;align-items:center;margin:10px 0}
+.guest span{flex:none;width:34px;height:34px;border-radius:50%;background:#f0f7f2;color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center}
+.add .btn{display:block;width:100%;margin-top:18px;min-height:58px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:800;font-size:19px;cursor:pointer;box-shadow:0 4px 0 #0e4226}
+.add .btn:disabled{opacity:.5}
+.back{background:none;border:0;color:var(--red);font-weight:800;font-size:17px;padding:10px 0;cursor:pointer}
+.err{background:#fde8eb;color:var(--red2);border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0 0;display:none}
+.err.on{display:block}
 .xmsg{font-size:14px;font-weight:700;margin:8px 0 0}
 .xmsg.e{color:var(--red2)}.xmsg.o{color:var(--green)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -69,8 +81,7 @@ td small{color:#6b625a;font-size:12px}
 .chips b{color:var(--wine)}
 .del{background:none;border:0;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;font-size:14px}
 footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
-@media(max-width:600px){.rowbar{grid-template-columns:110px 1fr 30px}.xform .g{grid-template-columns:1fr 90px}.xform .g .nm{grid-column:1/-1}}
-</style>
+@media(max-width:600px){.rowbar{grid-template-columns:110px 1fr 30px}</style>
 </head>
 <body>
 <header class="top">
@@ -91,6 +102,29 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:14px 0 16px}
 </header>
 <main>
   <div id="app"><p class="load">Carregando…</p></div>
+  <section id="add" class="add" hidden>
+    <button class="back" id="avoltar" type="button">← Voltar ao painel</button>
+    <p class="q">Adicionar convidados extras</p>
+    <p class="sub">Dia 21 · Ari de Sá Aldeota. Sem limite de convidados.</p>
+    <label class="l" for="ac">Categoria</label>
+    <select id="ac"></select>
+    <div id="agw" hidden>
+      <label class="l" for="ag">De onde vêm (origem)</label>
+      <input id="ag" maxlength="120" placeholder="Ex.: Prefeitura · Igreja de Nazaré · Patrocinador">
+    </div>
+    <label class="l">Quantos convidados?</label>
+    <div class="counter">
+      <button id="amenos" type="button" aria-label="Diminuir">−</button>
+      <output id="aq" aria-live="polite">1</output>
+      <button id="amais" type="button" aria-label="Aumentar">+</button>
+    </div>
+    <div id="guests"></div>
+    <label class="l" for="ao">Observação <span class="opt">(opcional)</span></label>
+    <textarea id="ao" maxlength="300" placeholder="Ex.: Diretoria da escola · Chegam depois"></textarea>
+    <div class="err" id="ae"></div>
+    <button class="btn" id="asalvar" type="button">Salvar convidados</button>
+    <button class="back" type="button" onclick="document.getElementById('avoltar').click()">← Voltar ao painel</button>
+  </section>
 </main>
 <footer>Desenvolvido por @luisamacedonog</footer>
 
@@ -135,10 +169,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var pct = t.capacidade ? Math.min(100, Math.round(usados / t.capacidade * 100)) : 0;
     var corais = Object.entries(D.porCoral),
       naipes = Object.entries(D.porNaipe || {});
-    var cats = D.extraCats || ['Ari de Sá', 'Convidados maestro', 'Convidados Patrícia', 'Outros'];
-    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(usados, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(usados).concat(t.capacidade ? "<small> / ".concat(t.capacidade, "</small>") : '', "</b><span>total de convidados no dia 21</span></div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados dos coralistas (dia 21)</span></div>\n    <div class=\"kpi w\"><b>").concat(ext, "</b><span>convidados extras (dia 21)</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <h2>Convidados extras \xB7 dia 21</h2>\n  <form class=\"xform\" id=\"xf\" autocomplete=\"off\">\n    <div class=\"g\">\n      <div class=\"nm\"><label for=\"xn\">Nome do convidado</label><input id=\"xn\" maxlength=\"80\" placeholder=\"Ex.: Fam\xEDlia Souza\"></div>\n      <div><label for=\"xc\">Categoria</label><select id=\"xc\"><option value=\"\">Escolha</option>").concat(cats.map(function (c) {
-      return "<option>".concat(esc(c), "</option>");
-    }).join(''), "</select></div>\n      <div><label for=\"xq\">Qtd.</label><input id=\"xq\" type=\"number\" inputmode=\"numeric\" min=\"1\" value=\"1\"></div>\n    </div>\n    <div class=\"obs\" id=\"xow\" hidden><label for=\"xg\">De onde vem (origem)</label><input id=\"xg\" maxlength=\"120\" placeholder=\"Ex.: Prefeitura \xB7 Igreja de Nazar\xE9 \xB7 Patrocinador\"></div>\n    <div class=\"obs\"><label for=\"xo\">Observa\xE7\xE3o (opcional)</label><input id=\"xo\" maxlength=\"300\" placeholder=\"Ex.: Diretora da escola \xB7 Chega depois\"></div>\n    <button id=\"xb\" type=\"submit\">Adicionar convidado</button>\n    <p class=\"xmsg\" id=\"xm\"></p>\n  </form>\n  <div class=\"chips\">").concat(cats.map(function (c) {
+    var cats = D.extraCats || ['Ari de Sá - Patrícia', 'Convidados maestro', 'Outros'];
+    $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(usados, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(usados).concat(t.capacidade ? "<small> / ".concat(t.capacidade, "</small>") : '', "</b><span>total de convidados no dia 21</span></div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados dos coralistas (dia 21)</span></div>\n    <div class=\"kpi w\"><b>").concat(ext, "</b><span>convidados extras (dia 21)</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <h2>Convidados extras \xB7 dia 21</h2>\n  <button class=\"addbtn\" id=\"openAdd\" type=\"button\">+ Adicionar convidados extras</button>\n  <p class=\"xmsg\" id=\"xm\"></p>\n  <div class=\"chips\">").concat(cats.map(function (c) {
       return "<span>".concat(esc(c), ": <b>").concat((D.porCategoria || {})[c] || 0, "</b></span>");
     }).join(''), "<span>Total: <b>").concat(ext, "</b></span></div>\n  <p class=\"note\">Os convidados extras entram na conta dos ingressos do dia 21.</p>\n  <div class=\"scroll\"><table>\n    <tr><th>Nome</th><th>Categoria</th><th>Qtd.</th><th>Obs.</th><th>Cadastrado</th><th></th></tr>\n    ").concat((D.extras || []).map(function (x) {
       return "<tr><td>".concat(esc(x.nome), "</td><td>").concat(esc(x.categoria)).concat(x.origem ? "<br><small>".concat(esc(x.origem), "</small>") : '', "</td><td class=\"n\">").concat(x.qtd, "</td><td>").concat(esc(x.obs), "</td><td>").concat(esc(x.quando), "</td><td><button class=\"del\" data-id=\"").concat(esc(x.id), "\" data-nome=\"").concat(esc(x.nome), "\">remover</button></td></tr>");
@@ -162,10 +194,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return "<option>".concat(esc(c), "</option>");
     }).join(''), "</select>\n  </div>\n  <p class=\"note\">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>\n  <div class=\"scroll\"><table id=\"tb\"></table></div>");
     $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
-    $('#xf').onsubmit = addExtra;
-    $('#xc').onchange = function () {
-      $('#xow').hidden = $('#xc').value !== 'Outros';
-    };
+    $('#openAdd').onclick = openAdd;
     Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) {
       return b.onclick = function () {
         return delExtra(b);
@@ -178,40 +207,99 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     m.textContent = txt;
     m.className = 'xmsg ' + (ok ? 'o' : 'e');
   };
-  var addExtra = function addExtra(e) {
-    e.preventDefault();
-    var data = {
-      nome: $('#xn').value.trim(),
-      categoria: $('#xc').value,
-      qtd: Math.max(1, Math.floor(+$('#xq').value || 1)),
-      obs: $('#xo').value.trim(),
-      origem: $('#xg').value.trim()
+  /* tela de adicionar convidados extras */
+  var openAdd = function openAdd() {
+    var cats = D && D.extraCats || ['Ari de Sá - Patrícia', 'Convidados maestro', 'Outros'];
+    $('#ac').innerHTML = '<option value="">Toque para escolher</option>' + cats.map(function (c) {
+      return "<option>".concat(esc(c), "</option>");
+    }).join('');
+    X.n = 1;
+    X.nomes = [''];
+    $('#ag').value = '';
+    $('#ao').value = '';
+    $('#agw').hidden = true;
+    $('#ae').classList.remove('on');
+    $('#guests').innerHTML = '';
+    renderNames();
+    $('#app').hidden = true;
+    $('#add').hidden = false;
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+  };
+  var closeAdd = function closeAdd() {
+    $('#add').hidden = true;
+    $('#app').hidden = false;
+  };
+  var renderNames = function renderNames() {
+    $('#aq').textContent = X.n;
+    $('#amenos').disabled = X.n <= 1;
+    var box = $('#guests');
+    var _loop = function _loop() {
+      var i = box.children.length;
+      var row = document.createElement('div');
+      row.className = 'guest';
+      row.innerHTML = "<span>".concat(i + 1, "</span><input aria-label=\"Nome do convidado ").concat(i + 1, "\" placeholder=\"Nome do convidado ").concat(i + 1, "\" maxlength=\"80\">");
+      var inp = row.querySelector('input');
+      inp.value = X.nomes[i] || '';
+      inp.addEventListener('input', function () {
+        X.nomes[i] = inp.value;
+      });
+      box.appendChild(row);
     };
-    if (data.nome.length < 2) return xmsg('Escreva o nome do convidado.');
-    if (!data.categoria) return xmsg('Escolha a categoria.');
-    if (data.categoria === 'Outros' && data.origem.length < 2) return xmsg('Escreva de onde vem o convidado (origem).');
-    var b = $('#xb');
+    while (box.children.length < X.n) {
+      _loop();
+    }
+    while (box.children.length > X.n) box.removeChild(box.lastElementChild);
+  };
+  var aerr = function aerr(msg) {
+    var e = $('#ae');
+    e.textContent = msg;
+    e.classList.add('on');
+  };
+  var saveAdd = function saveAdd() {
+    var nomes = X.nomes.slice(0, X.n).map(function (n) {
+      return String(n || '').trim();
+    });
+    var data = {
+      nomes: nomes,
+      categoria: $('#ac').value,
+      obs: $('#ao').value.trim(),
+      origem: $('#ag').value.trim()
+    };
+    if (!data.categoria) return aerr('Escolha a categoria.');
+    if (data.categoria === 'Outros' && data.origem.length < 2) return aerr('Escreva de onde vêm os convidados (origem).');
+    if (nomes.some(function (n) {
+      return n.length < 2;
+    })) return aerr('Escreva o nome de cada convidado, ou diminua a quantidade.');
+    $('#ae').classList.remove('on');
+    var b = $('#asalvar');
     b.disabled = true;
     b.textContent = 'Salvando…';
+    var done = function done() {
+      b.disabled = false;
+      b.textContent = 'Salvar convidados';
+    };
     api('addExtra', KEY, data).then(function (r) {
       if (!r.ok) {
-        xmsg(r.msg);
-        b.disabled = false;
-        b.textContent = 'Adicionar convidado';
+        aerr(r.msg);
+        done();
         return;
       }
-      var cat = data.categoria;
       api('getAdminData', KEY).then(function (d) {
         D = d;
         render();
-        $('#xc').value = cat;
-        $('#xow').hidden = cat !== 'Outros';
-        xmsg('✓ ' + data.nome + ' adicionado.', true);
+        closeAdd();
+        done();
+        xmsg('✓ ' + nomes.length + (nomes.length === 1 ? ' convidado adicionado' : ' convidados adicionados') + ' em ' + data.categoria + '.', true);
+      }).catch(function () {
+        closeAdd();
+        done();
+        load();
       });
     }).catch(function () {
-      xmsg('A internet falhou. Tente de novo.');
-      b.disabled = false;
-      b.textContent = 'Adicionar convidado';
+      aerr('A internet falhou. Toque em salvar de novo.');
+      done();
     });
   };
   var delExtra = function delExtra(b) {
@@ -304,6 +392,27 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     });
   };
   var D;
+  var X = {
+    n: 1,
+    nomes: ['']
+  };
+  $('#ac').onchange = function () {
+    $('#agw').hidden = $('#ac').value !== 'Outros';
+  };
+  $('#amais').onclick = function () {
+    X.n++;
+    renderNames();
+    var l = $('#guests').lastElementChild;
+    if (l) l.querySelector('input').focus();
+  };
+  $('#amenos').onclick = function () {
+    if (X.n > 1) {
+      X.n--;
+      renderNames();
+    }
+  };
+  $('#asalvar').onclick = saveAdd;
+  $('#avoltar').onclick = closeAdd;
   $('#reload').onclick = load;
   load();
 }
