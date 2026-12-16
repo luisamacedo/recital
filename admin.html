@@ -58,6 +58,8 @@ tr.tot td{font-weight:800;background:var(--cream)}
 .xform label{display:block;font-size:13px;font-weight:800;margin:0 0 4px}
 .xform input,.xform select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;font-size:16px;background:#fff}
 .xform .obs{margin-top:10px}
+.xform .obs[hidden]{display:none}
+td small{color:#6b625a;font-size:12px}
 .xform button{margin-top:12px;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 3px 0 var(--red2)}
 .xform button:disabled{opacity:.5;cursor:default}
 .xmsg{font-size:14px;font-weight:700;margin:8px 0 0}
@@ -133,13 +135,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var pct = t.capacidade ? Math.min(100, Math.round(usados / t.capacidade * 100)) : 0;
     var corais = Object.entries(D.porCoral),
       naipes = Object.entries(D.porNaipe || {});
-    var cats = D.extraCats || ['Ari de Sá', 'Convidados maestro'];
+    var cats = D.extraCats || ['Ari de Sá', 'Convidados maestro', 'Convidados Patrícia', 'Outros'];
     $('#app').innerHTML = "\n  <div class=\"kpis\">\n    <div class=\"kpi big\"><b>".concat(t.restantes === null ? '—' : t.restantes, "</b><span>ingressos sobrando no dia 21</span>\n      ").concat(t.capacidade ? "<div class=\"bar\"><i style=\"width:".concat(pct, "%\"></i></div><span>").concat(usados, " de ").concat(t.capacidade, " usados</span>") : "<br><span>Defina o total na aba Config da planilha</span>", "</div>\n    <div class=\"kpi w\"><b>").concat(usados).concat(t.capacidade ? "<small> / ".concat(t.capacidade, "</small>") : '', "</b><span>total de convidados no dia 21</span></div>\n    <div class=\"kpi w\"><b>").concat(t.convidados21, "</b><span>convidados dos coralistas (dia 21)</span></div>\n    <div class=\"kpi w\"><b>").concat(ext, "</b><span>convidados extras (dia 21)</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>\n    <div class=\"kpi\"><b>").concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n    <div class=\"kpi\"><b>").concat(t.respostas, "</b><span>respostas recebidas</span></div>\n  </div>\n\n  <h2>Convidados extras \xB7 dia 21</h2>\n  <form class=\"xform\" id=\"xf\" autocomplete=\"off\">\n    <div class=\"g\">\n      <div class=\"nm\"><label for=\"xn\">Nome do convidado</label><input id=\"xn\" maxlength=\"80\" placeholder=\"Ex.: Fam\xEDlia Souza\"></div>\n      <div><label for=\"xc\">Categoria</label><select id=\"xc\"><option value=\"\">Escolha</option>").concat(cats.map(function (c) {
       return "<option>".concat(esc(c), "</option>");
-    }).join(''), "</select></div>\n      <div><label for=\"xq\">Qtd.</label><input id=\"xq\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"50\" value=\"1\"></div>\n    </div>\n    <div class=\"obs\"><label for=\"xo\">Observa\xE7\xE3o (opcional)</label><input id=\"xo\" maxlength=\"300\" placeholder=\"Ex.: Diretora da escola \xB7 Chega depois\"></div>\n    <button id=\"xb\" type=\"submit\">Adicionar convidado</button>\n    <p class=\"xmsg\" id=\"xm\"></p>\n  </form>\n  <div class=\"chips\">").concat(cats.map(function (c) {
+    }).join(''), "</select></div>\n      <div><label for=\"xq\">Qtd.</label><input id=\"xq\" type=\"number\" inputmode=\"numeric\" min=\"1\" value=\"1\"></div>\n    </div>\n    <div class=\"obs\" id=\"xow\" hidden><label for=\"xg\">De onde vem (origem)</label><input id=\"xg\" maxlength=\"120\" placeholder=\"Ex.: Prefeitura \xB7 Igreja de Nazar\xE9 \xB7 Patrocinador\"></div>\n    <div class=\"obs\"><label for=\"xo\">Observa\xE7\xE3o (opcional)</label><input id=\"xo\" maxlength=\"300\" placeholder=\"Ex.: Diretora da escola \xB7 Chega depois\"></div>\n    <button id=\"xb\" type=\"submit\">Adicionar convidado</button>\n    <p class=\"xmsg\" id=\"xm\"></p>\n  </form>\n  <div class=\"chips\">").concat(cats.map(function (c) {
       return "<span>".concat(esc(c), ": <b>").concat((D.porCategoria || {})[c] || 0, "</b></span>");
     }).join(''), "<span>Total: <b>").concat(ext, "</b></span></div>\n  <p class=\"note\">Os convidados extras entram na conta dos ingressos do dia 21.</p>\n  <div class=\"scroll\"><table>\n    <tr><th>Nome</th><th>Categoria</th><th>Qtd.</th><th>Obs.</th><th>Cadastrado</th><th></th></tr>\n    ").concat((D.extras || []).map(function (x) {
-      return "<tr><td>".concat(esc(x.nome), "</td><td>").concat(esc(x.categoria), "</td><td class=\"n\">").concat(x.qtd, "</td><td>").concat(esc(x.obs), "</td><td>").concat(esc(x.quando), "</td><td><button class=\"del\" data-id=\"").concat(esc(x.id), "\" data-nome=\"").concat(esc(x.nome), "\">remover</button></td></tr>");
+      return "<tr><td>".concat(esc(x.nome), "</td><td>").concat(esc(x.categoria)).concat(x.origem ? "<br><small>".concat(esc(x.origem), "</small>") : '', "</td><td class=\"n\">").concat(x.qtd, "</td><td>").concat(esc(x.obs), "</td><td>").concat(esc(x.quando), "</td><td><button class=\"del\" data-id=\"").concat(esc(x.id), "\" data-nome=\"").concat(esc(x.nome), "\">remover</button></td></tr>");
     }).join('') || '<tr><td colspan="6" class="load">Nenhum convidado extra ainda.</td></tr>', "\n  </table></div>\n\n  <div class=\"two\">\n    <div><h2>Por coral</h2>").concat(bars(D.porCoral, ''), "</div>\n    <div><h2>Por naipe</h2>").concat(bars(D.porNaipe || {}, 'n'), "</div>\n  </div>\n\n  <h2>Resumo por coral</h2>\n  <div class=\"scroll\"><table>\n    <tr><th>Coral</th><th>Respostas</th><th>Dia 17</th><th>Dia 21</th><th>Convidados 21</th></tr>\n    ").concat(corais.map(function (_ref5) {
       var _ref6 = _slicedToArray(_ref5, 2),
         c = _ref6[0],
@@ -161,6 +163,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }).join(''), "</select>\n  </div>\n  <p class=\"note\">Para trocar um nome ou apagar uma resposta, edite a aba Respostas da planilha.</p>\n  <div class=\"scroll\"><table id=\"tb\"></table></div>");
     $('#q').oninput = $('#fc').onchange = $('#fn').onchange = renderTable;
     $('#xf').onsubmit = addExtra;
+    $('#xc').onchange = function () {
+      $('#xow').hidden = $('#xc').value !== 'Outros';
+    };
     Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) {
       return b.onclick = function () {
         return delExtra(b);
@@ -178,11 +183,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var data = {
       nome: $('#xn').value.trim(),
       categoria: $('#xc').value,
-      qtd: +$('#xq').value || 1,
-      obs: $('#xo').value.trim()
+      qtd: Math.max(1, Math.floor(+$('#xq').value || 1)),
+      obs: $('#xo').value.trim(),
+      origem: $('#xg').value.trim()
     };
     if (data.nome.length < 2) return xmsg('Escreva o nome do convidado.');
     if (!data.categoria) return xmsg('Escolha a categoria.');
+    if (data.categoria === 'Outros' && data.origem.length < 2) return xmsg('Escreva de onde vem o convidado (origem).');
     var b = $('#xb');
     b.disabled = true;
     b.textContent = 'Salvando…';
@@ -198,6 +205,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         D = d;
         render();
         $('#xc').value = cat;
+        $('#xow').hidden = cat !== 'Outros';
         xmsg('✓ ' + data.nome + ' adicionado.', true);
       });
     }).catch(function () {
