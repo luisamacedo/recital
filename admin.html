@@ -410,8 +410,6 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   $('#amais').onclick = function () {
     X.n++;
     renderNames();
-    var l = $('#guests').lastElementChild;
-    if (l) l.querySelector('input').focus();
   };
   $('#amenos').onclick = function () {
     if (X.n > 1) {
