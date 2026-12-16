@@ -546,29 +546,46 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     api('getPublicData').then(function (d) {
       D = d;
       LISTA = d.lista;
+      EXTRAS = d.extras || [];
       var t = d.totais;
       $('#tot').innerHTML = "<div><b>".concat(t.coralistas17, "</b><span>coralistas no dia 17</span></div>\n      <div><b>").concat(t.coralistas21, "</b><span>coralistas no dia 21</span></div>");
       renderList();
     });
   };
   var renderList = function renderList() {
-    var q = $('#busca').value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    var norm = function norm(t) {
+      return String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    };
+    var q = norm($('#busca').value);
     var items = LISTA.filter(function (r) {
-      return !q || (r.nome + ' ' + r.convidados.join(' ')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(q);
+      return !q || norm(r.nome + ' ' + r.convidados.join(' ')).includes(q);
     });
-    if (!items.length) {
-      $('#lista').innerHTML = "<p class=\"load\">".concat(LISTA.length ? 'Ninguém com esse nome.' : 'Ainda ninguém confirmou. Seja o primeiro! 🎄', "</p>");
+    var exs = EXTRAS.filter(function (x) {
+      return !q || norm(x.nome + ' ' + x.grupo).includes(q);
+    });
+    if (!items.length && !exs.length) {
+      $('#lista').innerHTML = "<p class=\"load\">".concat(LISTA.length || EXTRAS.length ? 'Ninguém com esse nome.' : 'Ainda ninguém confirmou. Seja o primeiro! 🎄', "</p>");
       return;
     }
     var by = {};
     items.forEach(function (r) {
       return (by[r.coral] = by[r.coral] || []).push(r);
     });
+    var byX = {};
+    exs.forEach(function (x) {
+      return (byX[x.grupo] = byX[x.grupo] || []).push(x);
+    });
     $('#lista').innerHTML = Object.keys(by).sort().map(function (c) {
       return "<div class=\"grp\"><h3>".concat(esc(c), " (").concat(by[c].length, ")</h3>") + by[c].sort(function (a, b) {
         return a.nome.localeCompare(b.nome);
       }).map(function (r) {
         return "<div class=\"who\"><button class=\"ed\" data-id=\"".concat(esc(r.id), "\">editar</button><b>").concat(esc(r.nome), "</b>").concat(r.naipe ? " <span class=\"np\">".concat(esc(r.naipe), "</span>") : '', "\n      <div class=\"tags\">").concat(r.d17 ? '<span class="tag">Dia 17</span>' : '').concat(r.d21 ? '<span class="tag r">Dia 21</span>' : '').concat(r.d21 ? "<span class=\"tag r\">".concat(r.qtd, " convidado").concat(r.qtd === 1 ? '' : 's', "</span>") : '', "</div>\n      ").concat(r.convidados.length ? "<p>".concat(r.convidados.map(esc).join(', '), "</p>") : '', "</div>");
+      }).join('') + '</div>';
+    }).join('') + Object.keys(byX).sort().map(function (g) {
+      return "<div class=\"grp\"><h3>".concat(esc(g), " (").concat(byX[g].length, ")</h3>") + byX[g].sort(function (a, b) {
+        return a.nome.localeCompare(b.nome);
+      }).map(function (x) {
+        return "<div class=\"who\"><b>".concat(esc(x.nome), "</b><div class=\"tags\"><span class=\"tag r\">Dia 21</span></div></div>");
       }).join('') + '</div>';
     }).join('');
   };
@@ -793,6 +810,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
 
   /* lista */
   var LISTA = [];
+  var EXTRAS = [];
   $('#busca').addEventListener('input', renderList);
   $('#start').addEventListener('click', function () {
     if (st.id) resetForm();
