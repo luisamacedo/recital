@@ -48,7 +48,7 @@ button{font:inherit}
 .confirm h2{font-size:18px;font-weight:800;line-height:1.15;color:var(--wine);margin:0 0 4px}
 .confirm p{margin:0 0 10px;font-size:14px;line-height:1.4}
 .confirm .btn{transform:none;min-height:52px;padding:12px;font-size:18px}
-.link{display:block;text-align:right;color:#f3dfe2;opacity:.8;font-weight:500;font-size:13px;padding:8px 2px 14px;text-decoration-thickness:1px;text-decoration:underline;text-underline-offset:4px;background:none;border:0;width:100%;cursor:pointer}
+.link{display:block;width:100%;text-align:center;color:var(--cream);font-weight:700;font-size:15px;padding:12px 10px;margin:12px 0 16px;background:#ffffff14;border:2px solid #ffffff55;border-radius:10px;cursor:pointer}
 .top.small{padding-bottom:16px}
 .top.small h1{font-size:6.4vw;font-size:clamp(22px,6.4vw,34px)}
 .top.small .lede,.top.small .confirm,.top.small .link,.top.small .star{display:none}
@@ -179,7 +179,7 @@ textarea{min-height:96px;resize:vertical}
 ::placeholder{color:#b9b0a6;opacity:1}
 
 .editing{background:#fff6e0;border:2px solid #f1d58f;border-radius:10px;padding:10px 14px;font-size:15px;margin:0 0 10px}
-.who .ed{float:right;background:none;border:0;font:inherit;font-size:14px;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0 4px 10px}
+.who .ed{float:right;background:#fff;border:2px solid var(--red);border-radius:20px;font:inherit;font-size:14px;font-weight:800;color:var(--red);cursor:pointer;padding:4px 12px;margin-left:10px}
 
 .who .np{font-size:13px;color:#8a8077;font-weight:600}
 
@@ -230,7 +230,7 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
       <p>Diga em quais dias você vai e quem vai levar no dia <b>21</b>.</p>
       <button class="btn go" id="start">Confirmar agora →</button>
     </div>
-    <button class="link" id="verLista">Ver quem já confirmou →</button>
+    <button class="link" id="verLista">✏️ Ver quem já confirmou ou editar →</button>
   </div>
 </header>
 
@@ -315,7 +315,7 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
     <div id="guests"></div>
     <label class="l" for="obs">Observação sobre convidados <span class="opt">(opcional)</span></label>
     <textarea id="obs" maxlength="300" placeholder="Ex.: Quero levar a Maria, que entra depois · Queria mais 3 ingressos, caso sobrem"></textarea>
-    <p class="sub" style="margin-top:8px">Trocou um convidado? É só avisar na entrada, no dia. <b>Se alguém desistir</b>, volte em “Ver quem já confirmou” e toque em <b>editar</b> no seu nome, assim o lugar fica livre para outra pessoa.</p>
+    <p class="sub" style="margin-top:8px">Trocou um convidado? É só avisar na entrada, no dia. <b>Se alguém desistir</b>, volte em “Ver quem já confirmou ou editar”, busque seu nome e toque em <b>editar</b>, assim o lugar fica livre para outra pessoa.</p>
     <div class="err" id="e3"></div>
     <div class="cta"><button class="btn go" data-next="4">Continuar</button></div>
     <button class="back" data-go="2">← Voltar</button>
@@ -343,15 +343,16 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
       <h2 id="okTit">Presença confirmada!</h2>
       <p id="okMsg">Obrigado! Nos vemos no palco 🎶</p>
     </div>
-    <button class="btn go" id="verLista2">Ver lista de confirmados</button>
+    <button class="btn go" id="verLista2">Ver quem já confirmou ou editar</button>
     <button class="btn ghost" data-go="0">Voltar ao início</button>
   </section>
 
   <!-- 6 · lista -->
   <section class="screen" id="s6">
     <p class="q">Quem já confirmou</p>
+    <p class="sub">Para <b>editar</b>: busque o seu nome ou o nome de um convidado seu e toque em <b>editar</b>.</p>
     <div class="tot" id="tot"></div>
-    <input class="search" id="busca" placeholder="Buscar pelo nome">
+    <input class="search" id="busca" placeholder="🔎 Seu nome ou nome do convidado">
     <div id="lista"><p class="load">Carregando…</p></div>
     <button class="back" data-go="0">← Voltar ao início</button>
   </section>
