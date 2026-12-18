@@ -211,6 +211,7 @@ textarea{min-height:96px;resize:vertical}
 .tag.r{background:#fde8eb;color:var(--red2)}
 .who p{margin:2px 0 0;font-size:15px;color:#5b524b}
 .back{background:none;border:0;color:var(--red);font-weight:800;font-size:18px;padding:10px 0;cursor:pointer}
+.back.top{display:block;padding:2px 0 10px;font-size:16px}
 .load{text-align:center;color:#6b625a;padding:30px 0}
 footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
 .cred{display:inline-block;margin-top:6px;font-size:12px;color:#a89f96}
@@ -274,6 +275,7 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
 
   <!-- 1 · nome e coral -->
   <section class="screen" id="s1">
+    <button class="back top" data-go="0">← Voltar ao início</button>
     <p class="editing" id="editing" hidden></p>
     <p class="q">Quem é você?</p>
     <label class="l" for="nome">Seu nome completo</label>
@@ -349,10 +351,11 @@ footer{text-align:center;font-size:12px;color:#a89f96;padding:4px 0 16px}
 
   <!-- 6 · lista -->
   <section class="screen" id="s6">
+    <button class="back top" data-go="0">← Voltar ao início</button>
     <p class="q">Quem já confirmou</p>
     <p class="sub">Para <b>editar</b>: busque o seu nome ou o nome de um convidado seu e toque em <b>editar</b>.</p>
     <div class="tot" id="tot"></div>
-    <input class="search" id="busca" placeholder="🔎 Seu nome ou nome do convidado">
+    <input class="search" id="busca" placeholder="🔎 Buscar nome">
     <div id="lista"><p class="load">Carregando…</p></div>
     <button class="back" data-go="0">← Voltar ao início</button>
   </section>
