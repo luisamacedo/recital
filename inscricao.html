@@ -128,7 +128,7 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
     <div id="sForm">
       <p class="disp ask">Vai assistir? Garanta seu lugar!</p>
       <h2 class="disp">Faça sua inscrição</h2>
-      <span class="limit" id="limit">Lugares limitados</span>
+      <span class="limit" id="limit">Vagas limitadas</span>
       <label class="l" for="nome">Seu nome completo</label>
       <input id="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Maria da Silva">
       <label class="l" for="tel">WhatsApp (com DDD)</label>
@@ -202,7 +202,7 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
 <div class="wrap" style="text-align:center">
   <a class="go" href="#form" id="toForm" style="margin-top:30px">Fazer minha inscrição ↑</a>
   <p class="disp when">Segunda · 21.12 · 18h · Teatro do Ari de Sá Aldeota</p>
-  <footer>Desenvolvido por @luisamacedonog</footer>
+  <div style="height:30px"></div>
 </div>
 
 <script>"use strict";
@@ -273,7 +273,7 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
       renderGuests();
       if (!d.aberto) return showClosed('Inscrições encerradas', 'Obrigado pelo carinho! As inscrições foram encerradas.');
       if (d.capacidade && d.restantes <= 0 && !$('#sForm').hidden) return showClosed('Lugares esgotados', 'Obrigado pelo carinho! Todos os lugares já foram preenchidos.');
-      if (d.capacidade && d.restantes > 0 && d.restantes <= 100) $('#limit').textContent = 'Últimos ' + d.restantes + ' lugares';
+      if (d.capacidade && d.restantes > 0 && d.restantes <= 100) $('#limit').textContent = 'Últimas ' + d.restantes + ' vagas';
     }).catch(function (e) {
       return report(e, 'info');
     });
