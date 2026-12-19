@@ -37,6 +37,9 @@ button,a,input,textarea,label,.counter{touch-action:manipulation}
 .place{position:relative;text-align:center;margin:12px 0 0}
 .place .disp{font-size:21px;font-size:5.6vw;line-height:1.05;color:var(--white)}
 .place p{margin:4px 0 0;color:var(--lav);font-size:13px}
+.cpy{background:none;border:0;padding:2px 4px;margin:0 0 0 2px;cursor:pointer;vertical-align:-3px;line-height:1}
+.cpy svg{width:15px;height:15px;fill:var(--lav)}
+.cpyok{color:var(--yellow);font-weight:700;font-size:12px;margin-left:2px}
 .place a{color:var(--yellow);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(min-width:560px){.title{font-size:78px}.hero .mk{font-size:42px}.torn .disp{font-size:46px}.place .disp{font-size:30px}}
 
@@ -121,7 +124,7 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
 <div class="wrap">
   <div class="place">
     <p class="disp">Teatro do Ari de Sá · Aldeota</p>
-    <p>Travessa Monsenhor Catão, 1655 · <a href="https://maps.app.goo.gl/Smhdp19iGYgmjmgK7" target="_blank" rel="noopener">ver no Maps ›</a></p>
+    <p><span id="addr">Travessa Monsenhor Catão, 1655</span><button type="button" class="cpy" id="cpyAddr" aria-label="Copiar endereço" title="Copiar endereço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8zM5 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v10h9V9z"/></svg></button><span class="cpyok" id="cpyOk" hidden>copiado ✓</span> · <a href="https://maps.app.goo.gl/Smhdp19iGYgmjmgK7" target="_blank" rel="noopener">ver no Maps ›</a></p>
   </div>
 
   <div class="card" id="form">
@@ -164,7 +167,7 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
   </div>
 
   <section class="sec">
-    <img class="raw" src="insc-concerto.jpg" alt="Maestro Tiago Nogueira regendo os corais no palco" loading="lazy">
+    <img class="raw" src="insc-concerto-v2.jpg" alt="Maestro Tiago Nogueira regendo os corais no palco" loading="lazy">
     <p class="cap">Os corais do maestro Tiago Nogueira no palco.</p>
   </section>
 </div>
@@ -265,6 +268,22 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
     var e = $('#err');
     e.textContent = m;
     e.className = 'err on';
+  };
+  var copyText = function copyText(t, done) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, t.length);
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) return done();
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
   };
   var loadInfo = function loadInfo() {
     getInfo().then(function (d) {
@@ -398,6 +417,14 @@ footer{text-align:center;font-size:12px;color:#7f8dc0;padding:22px 0 26px}
     try {
       $('#form').scrollIntoView();
     } catch (e) {}
+  };
+  $('#cpyAddr').onclick = function () {
+    return copyText('Teatro do Ari de Sá Aldeota – Travessa Monsenhor Catão, 1655 – Aldeota, Fortaleza – CE', function () {
+      $('#cpyOk').hidden = false;
+      setTimeout(function () {
+        $('#cpyOk').hidden = true;
+      }, 2000);
+    });
   };
   $('#copy').onclick = function () {
     var t = $('#pixKey').textContent;
